@@ -1,0 +1,5 @@
+Equilibrium performs postselection: predicting the centre spin of a cube from its boundary can be PromisePostBPP-complete: a nearest-neighbour model on Z^3 with four Ising bits per site and integer energies of magnitude at most 10, at every fixed rational T in [0.684,1.023]
+Copyright 2026 Seth Douglas and Nidhal Mghirbi
+
+Text and documentation: CC BY 4.0. Programs: MIT or Apache-2.0, at your option.
+Cited third-party papers are not redistributed. Rights in cited work remain with their owners.

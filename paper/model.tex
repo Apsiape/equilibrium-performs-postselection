@@ -1,0 +1,94 @@
+\section{The model in a finite cube}\label{sec:model}
+
+\subsection{Finite volumes and planes}
+
+Let $L\ge3$ be odd, $\pmid=\frac{L+1}2$ and $c=(\pmid,\pmid,\pmid)$. Each site of $\partial\Lambda_L$ lies on one of the six faces $\{0\}\times[1,L]^2$, $\{L+1\}\times[1,L]^2$ and their analogues in the other coordinates, and has exactly one neighbour in $\Lambda_L$, its \emph{inward neighbour}. For $\omega\in\Sigma^{\partial\Lambda_L}$ and $\varsigma\in\Sigma^{\Lambda_L}$ let $H_{L,\omega}(\varsigma)$ be the sum of the terms of \eqref{eq:H} that involve a site of $\Lambda_L$ (the one-site terms of sites of $\Lambda_L$ and the bond terms with an endpoint in $\Lambda_L$), evaluated at the configuration equal to $\varsigma$ on $\Lambda_L$ and to $\omega$ on $\partial\Lambda_L$. With $\beta=1/T$, the Gibbs measure is
+\[
+\mu_{L,\omega,T}(\varsigma)=\frac{e^{-\beta H_{L,\omega}(\varsigma)}}{\sum_{\varsigma'}e^{-\beta H_{L,\omega}(\varsigma')}},
+\]
+and $\langle\cdot\rangle_{L,\omega,T}$ is its expectation. Sites at the edges and corners of the shell interact with no site of $\Lambda_L$, so including them would change nothing. A vertical bond $E_3(x,x+e_3)$ has the \emph{tail} $x$ and the \emph{head} $x+e_3$. The \emph{outermost layer} is $\Lambda_L\setminus[2,L-1]^3$.
+
+\paragraph{Planes.} For $1\le x_0,y_0\le L$ let $A_{x_0}=\{x_0\}\times[1,L]^2$ and $B_{y_0}=[1,L]\times\{y_0\}\times[1,L]$. We identify $A_{x_0}$ with the square $Q=[1,L]^2$ through the coordinates $(y,z)$, and $B_{y_0}$ through $(x,z)$. A \emph{side point} of $Q$ has a coordinate in $\{1,L\}$. For $s\in\{-1,0,1\}^Q$ let $V(s)=\{x\in Q:s_x=0\}$, and call a nearest-neighbour edge $\{x,x'\}$ of $Q$ \emph{bad} if $s_x=0$, $s_{x'}=0$ or $s_x\ne s_{x'}$; let $\bad(s)$ be the set of bad edges. For $u>0$ and $0<t<1$, the \emph{dilute square} $\mu_Q^{u,t}$ is the probability measure on $\{-1,0,1\}^Q$ proportional to $u^{|V(s)|}t^{|\bad(s)|}$: a diluted Ising model with free edges in which a vacancy has activity $u$ and every bad edge costs a factor $t$. Throughout,
+\[
+t=e^{-9\beta},\qquad u_A=2e^{-2\beta},\qquad u_B=e^{-\beta}+e^{-3\beta}.
+\]
+
+\subsection{The colours cancel}
+
+\begin{lemma}[Colour sums]\label{lem:trace}
+For every $\beta>0$ and $p\in\{-1,0,1\}$,
+\[
+\sum_{\sigma_A,\sigma_B}e^{-\beta(4+C(\sigma_A,\sigma_B;p))}=u_Au_B,\qquad\sum_{\sigma_A}e^{-\beta E_0(0,\sigma_A,1,\sigma_B)}=u_A,\qquad\sum_{\sigma_B}e^{-\beta E_0(1,\sigma_A,0,\sigma_B)}=u_B,
+\]
+where $E_0(o_A,\sigma_A,o_B,\sigma_B)$ is the one-site energy. For $\eps\in\{-1,1\}$, $e^{-\beta C(C_\eps;p)}$ equals $e^{-\beta}$ if $\eps p=-1$ and $e^{\beta}$ otherwise. Under the weights $e^{-\beta C(\cdot;p)}$ on the four colours, the mean of $\sigma_A$ is $\tanh\beta$ if $p=0$ and $0$ if $p=\pm1$.
+\end{lemma}
+
+\begin{proof}
+Each column of Table~\ref{tab:colour} contains two entries $1$ and two entries $-1$, so the colour sum is $e^{-4\beta}(2e^{\beta}+2e^{-\beta})=2e^{-2\beta}(e^{-\beta}+e^{-3\beta})$. A site with $o_A=0$, $o_B=1$ has $E_0=2$ for both values of $\sigma_A$, and a site with $o_A=1$, $o_B=0$ has $E_0=2+\sigma_B$. The rows of $C_\eps$ are read off the table. For $p=0$ the two colours with $\sigma_A=1$ have $C=-1$ and the two with $\sigma_A=-1$ have $C=1$; for $p=\pm1$ each value of $\sigma_A$ occurs once with $C=1$ and once with $C=-1$.
+\end{proof}
+
+The \emph{hidden signs} of a site are $\sigma_A$ if it is $A$-vacant and $\sigma_B$ if it is $B$-vacant; the collapsed spins and the hidden signs together determine the state.
+
+\begin{lemma}[Independent dilute squares]\label{lem:product}
+Let $\beta>0$ and $\omega\in\Sigma^{\partial\Lambda_L}$. Under $\mu_{L,\omega,T}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the law of the collapsed spins $(a_x,b_x)_{x\in\Lambda_L}$ is proportional to
+\begin{equation}\label{eq:product}
+\prod_{x_0=1}^L u_A^{|V(a|_{A_{x_0}})|}\,t^{|\bad(a|_{A_{x_0}})|}\;\prod_{y_0=1}^L u_B^{|V(b|_{B_{y_0}})|}\,t^{|\bad(b|_{B_{y_0}})|}\;\Phi_\omega,
+\end{equation}
+where $\Phi_\omega>0$ depends only on $\omega$ and on the collapsed spins of the outermost layer;
+\item given the collapsed spins, the hidden signs of different sites are independent, and at every $A$-vacant site the conditional mean of $\sigma_A$ is nonnegative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A hidden sign of a site $x\in\Lambda_L$ enters only the one-site term of $x$ and, when $x$ is doubly vacant, the vertical bond with tail $x$, through $C(\sigma_A(x),\sigma_B(x);a'b')$, where $a'b'$ is the product of the collapsed spins of the head; the head is in $\Lambda_L$, or in $\partial\Lambda_L$ and fixed by $\omega$. Every other term of $H_{L,\omega}$ depends only on $\omega$ and on collapsed spins of $\Lambda_L$, because $D$ does. So, given the collapsed spins, the weight factorizes over the sites of $\Lambda_L$, which proves the independence in (b). Summing out the hidden signs of $x$ gives, by Lemma~\ref{lem:trace}, the factor $1$ if $a_x\ne0\ne b_x$ (then $E_0=0$), $u_A$ if only $a_x=0$, $u_B$ if only $b_x=0$, and $u_Au_B$ if $x$ is doubly vacant, whatever the head of its vertical bond; this is $u_A^{\one\{a_x=0\}}u_B^{\one\{b_x=0\}}$. By the last statement of Lemma~\ref{lem:trace}, the conditional mean of $\sigma_A$ at a doubly vacant site is $\tanh\beta$ or $0$, and at a site with $a=0\ne b$ it is $0$; this proves (b).
+
+A bond between two sites of $\Lambda_L$ in the direction $e_2$ contributes $e^{-\beta D(a,a')}$, one in the direction $e_1$ contributes $e^{-\beta D(b,b')}$, and one in the direction $e_3$, its colour term having been summed, contributes $e^{-\beta D(a,a')}e^{-\beta D(b,b')}$. Since $e^{-\beta D(s,s')}$ equals $e^{5\beta}$ if $s=s'\ne0$ and $e^{5\beta}t$ otherwise, the $a$-factors of the bonds in the directions $e_2,e_3$, which join sites of one plane $A_{x_0}$, give $t^{|\bad(a|_{A_{x_0}})|}$ up to a constant, and likewise the $b$-factors in the directions $e_1,e_3$ give $t^{|\bad(b|_{B_{y_0}})|}$. Each site of $\Lambda_L$ lies in exactly one plane $A_{x_0}$ and one plane $B_{y_0}$, which collects the factors $u_A$ and $u_B$ plane by plane. The remaining terms are the bonds between a site of $\Lambda_L$ and a site of $\partial\Lambda_L$, and the one-site terms of $\partial\Lambda_L$ are not part of $H_{L,\omega}$. Each such bond depends on $\omega$ and on the collapsed spins of its endpoint in $\Lambda_L$, which lies in the outermost layer; when that endpoint is the tail of a vertical bond, its colour term has already been summed. Their product is $\Phi_\omega$.
+\end{proof}
+
+The planes $A_{x_0}$ are therefore independent dilute squares $\mu_Q^{u_A,t}$, the planes $B_{y_0}$ independent dilute squares $\mu_Q^{u_B,t}$, and the boundary reweights them through the factor $\Phi_\omega$ alone. In particular a colour inside the cube has no effect on the collapsed spins: it is summed to a constant.
+
+\subsection{Programmed boundaries}\label{sec:programmed}
+
+We use three kinds of boundary letters.
+\begin{itemize}
+\item The \emph{neutral letter} is the doubly vacant letter with colour $N$.
+\item A \emph{contact of sign $\eps\in\{-1,1\}$} is the doubly vacant letter with colour $C_\eps$, placed on the bottom face $\{z=0\}$.
+\item A \emph{pin of sign $\delta\in\{-1,1\}$} is the letter $(o_A,\sigma_A,o_B,\sigma_B)=(1,\delta,0,-1)$, placed on the face $\{y=0\}$.
+\end{itemize}
+A \emph{programmed word} is a boundary word whose letters are neutral, contacts or pins. Let $W(\alpha)=t^{-1}$ if $\alpha=1$ and $W(\alpha)=1$ if $\alpha\in\{-1,0\}$, and let $R_\eps(p)=e^{-\beta}$ if $\eps p=-1$ and $R_\eps(p)=e^{\beta}$ otherwise.
+
+\begin{corollary}[Programmed words]\label{cor:programmed}
+For a programmed word $\omega$, the factor $\Phi_\omega$ of \eqref{eq:product} is proportional to
+\[
+\prod_{\text{contacts}}R_\eps(a_vb_v)\prod_{\text{pins}}W(\delta a_v),
+\]
+where $v$ is the inward neighbour of the contact or pin and $\eps$, $\delta$ its sign.
+\end{corollary}
+
+\begin{proof}
+A neutral letter and a contact are doubly vacant, so every $D$-term between them and a site of $\Lambda_L$ equals $4$. A neutral letter on the bottom face adds $C(N;\cdot)=1$ to the vertical bond into $\Lambda_L$, and a contact adds $C(C_\eps;a_vb_v)$, whose weight is $R_\eps(a_vb_v)$ by Lemma~\ref{lem:trace}. A neutral letter on the top face is the head of a vertical bond, and its tail's colour has been summed. A pin at $(x,0,z)$ is joined to $v=(x,1,z)$ by an $e_2$-bond of energy $D(\delta,a_v)$, and $e^{-\beta D(\delta,a_v)}=e^{-4\beta}W(\delta a_v)$; it is joined to no other site of $\Lambda_L$.
+\end{proof}
+
+\paragraph{Where contacts and pins act.} A contact at $(x,y,0)$ acts on $a_v$, the spin of $A_x$ at the side point $(y,1)$ of its square, and on $b_v$, the spin of $B_y$ at the side point $(x,1)$; through the product $a_vb_v$ it couples the two planes. A pin at $(x,0,z)$ acts on $a_v$, the spin of $A_x$ at the side point $(1,z)$. No contact or pin acts at the centre $c$, whose collapsed spin $a_c$ is the spin of $A_\pmid$ at the centre $(\pmid,\pmid)$ of its square.
+
+\paragraph{The readout.} The measured spin $\sigma_A(c)$ equals $a_c$ when $a_c\ne0$. Hence, pointwise, for $\theta\in\{-1,1\}$,
+\begin{equation}\label{eq:readout}
+\theta\,\sigma_A(c)\ge2\cdot\one\{a_c=\theta\}-1,
+\end{equation}
+an inequality that involves the collapsed spins only. At a vacancy $\sigma_A$ need not be a fair sign (Lemma~\ref{lem:trace}), and \eqref{eq:readout} avoids its law.
+
+\subsection{Eleven states at one temperature}\label{sec:eleven}
+
+The eleven-state table has the letters $(a,b)\in\{-1,0,1\}^2\setminus\{(0,0)\}$, with one-site energy $0$, and three doubly vacant letters $N$, $C_+$, $C_-$ with one-site energies $3,2,2$. With $D'(s,s')=-10$ if $s=s'\ne0$ and $D'(s,s')=9$ otherwise, the bond energies are $E_1=D'(b,b')$, $E_2=D'(a,a')$ and $E_3=D'(a,a')+D'(b,b')+C'(\cdot\,;a'b')$, where $C'$ vanishes unless the tail is $C_\eps$, and $C'(C_\eps;p)=-1,0,2$ for $\eps p=1,0,-1$. The entries are integers in $[-20,20]$, with $E_3\in\{-20,-1,17,18,20\}$. The measured spin is $h=a$ if $a\ne0$ and $h=1$ if $a=0$, so that $h_c\ge a_c$ and \eqref{eq:readout} holds with $h$ in place of $\sigma_A$.
+
+\begin{lemma}[A single temperature]\label{lem:eleven}
+Let $x=e^{-\beta}$. The weights $x^{E_0+C'(\cdot;p)}$ of the three doubly vacant letters sum to $x^3+2x^2$ for $p=0$ and to $x^3+x+x^4$ for $p=\pm1$. These agree if and only if $x(x-1)(x^2+x-1)=0$, which for $\beta>0$ holds only at $x=1/\varphi$, that is, at $T=T_\varphi$, where both sums equal $1$. At $T_\varphi$, $\varphi^{-C'(C_\eps;p)}=1+(\varphi-1)\eps p$.
+\end{lemma}
+
+\begin{proof}
+$N$ contributes $x^3$, and $C_\eps$ contributes $x^2$ if $p=0$ and $x^2\cdot x^{-1}$ or $x^2\cdot x^2$ if $\eps p=1$ or $-1$. The difference of the two sums is $x+x^4-2x^2=x(x-1)(x^2+x-1)$, whose only root in $(0,1)$ is $(\sqrt5-1)/2=1/\varphi$. Since $\varphi^2=\varphi+1$, $\varphi^{-3}+2\varphi^{-2}=\varphi^{-3}(1+2\varphi)=\varphi^{-3}\varphi^3=1$. Finally $\varphi^{-C'}$ is $\varphi=1+(\varphi-1)$, $1$ and $\varphi^{-2}=2-\varphi=1-(\varphi-1)$ for $\eps p=1,0,-1$.
+\end{proof}
+
+At $T=T_\varphi$ the proofs of Lemma~\ref{lem:product}(a) and Corollary~\ref{cor:programmed} apply verbatim to the eleven-state table, with no hidden signs (the letter of a doubly vacant site plays the role of its colour), with $u_A=u_B=1$, $t=e^{-19\beta}=\varphi^{-19}$, the neutral letter $N$, contacts $C_\pm$, pins the letters $(\delta,0)$, and $R_\eps(p)=1+(\varphi-1)\eps p$. At any other temperature the colour sum depends on the spins above a doubly vacant site, the planes are no longer independent, and our proof does not apply. Note that $20/T_\varphi=20\ln\varphi<9.63$.

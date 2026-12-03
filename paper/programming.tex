@@ -1,0 +1,102 @@
+\section{Writing a postselected computation as an energy among signs}\label{sec:programming}
+
+This section works with signs only; Section~\ref{sec:hardness} realizes the signs as planes.
+
+\subsection{Postselected computation}\label{sec:circuits}
+
+A promise problem $\Pi=(\Pi_{\rm yes},\Pi_{\rm no})$ is a pair of disjoint sets of binary strings. A deterministic polynomial-time map \emph{reduces} $\Pi'$ to $\Pi$ if it maps $\Pi'_{\rm yes}$ into $\Pi_{\rm yes}$ and $\Pi'_{\rm no}$ into $\Pi_{\rm no}$.
+
+\begin{definition}[PromisePostBPP]\label{def:postbpp}
+$\Pi$ is in $\PostBPP$ if there is a deterministic polynomial-time algorithm computing, from a string $w$ and a tape $\rho$ of length polynomial in $|w|$, a \emph{flag} $F(w,\rho)\in\{0,1\}$ and an \emph{output} $R(w,\rho)\in\{0,1\}$, such that for uniform $\rho$ and every $w\in\Pi_{\rm yes}\cup\Pi_{\rm no}$: $\Prob(F=1)>0$, and $\Prob(R=1\mid F=1)\ge\frac23$ if $w\in\Pi_{\rm yes}$ and $\le\frac13$ if $w\in\Pi_{\rm no}$.
+\end{definition}
+
+This is the promise form \cite[Definition~9]{bdot} of PostBPP \cite{aaronson}, which equals the class $\mathrm{BPP}_{\rm path}$ of Han, Hemaspaandra and Thierauf \cite{hht} \cite[Appendix~B]{bdot}; see also \cite[Proposition~2.9]{kuperberg}. It contains MA and lies inside $\mathrm{BPP}^{\rm NP}$ \cite[Lemma~4]{bdot}. A problem is \emph{complete} if it is in the class and every problem of the class reduces to it.
+
+\begin{lemma}[NP is contained in the class]\label{lem:np}
+Every language in NP, viewed as a promise problem whose no-instances are the complement, is in $\PostBPP$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{Ver}(w,\upsilon)$ be a polynomial-time verifier with witnesses $\upsilon$ of length $k=k(|w|)$. Use one tape bit to choose a branch. In one branch read a uniform witness $\upsilon$ from the tape, raise the flag if $\mathrm{Ver}(w,\upsilon)=1$ and output $1$. In the other branch raise the flag with probability $2^{-k-3}$, using $k+3$ further tape bits, and output $0$. If $w$ is in the language, $\Prob(F=1,R=1)\ge\frac122^{-k}$ and $\Prob(F=1,R=0)=\frac122^{-k-3}$, so $\Prob(R=1\mid F=1)\ge\frac89$. Otherwise $\Prob(F=1,R=1)=0$, the flag is still raised with positive probability, and $\Prob(R=1\mid F=1)=0$.
+\end{proof}
+
+A \emph{circuit} here has input wires and gates $u''=u\wedge u'$ and $u''=\neg u$, where $u,u'$ are input wires or earlier gates and a wire may feed any number of gates.
+
+\begin{lemma}[Circuit form]\label{lem:circuit}
+Let $\Pi\in\PostBPP$. A deterministic polynomial-time algorithm computes from $\ell\ge0$ a circuit $\mathcal C_\ell$ with input wires $w_1,\dots,w_\ell$ and tape wires $\rho_1,\dots,\rho_{\ell'}$, and two gates $F'$ and $R'$, such that for every $w\in\Pi_{\rm yes}\cup\Pi_{\rm no}$ of length $\ell$ and uniform $\rho$: $\Prob(F'=1)>0$ and $\Prob\bigl(R'=\one\{w\in\Pi_{\rm yes}\}\bigm|F'=1\bigr)\ge\frac{99}{100}$.
+\end{lemma}
+
+\begin{proof}
+The algorithm of Definition~\ref{def:postbpp} is computed on inputs of length $\ell$ by a circuit of AND, OR and NOT gates of size polynomial in $\ell$, produced in polynomial time by the standard tableau construction; write OR through AND and NOT, and produce the constants $0$ and $1$ as $\rho_1\wedge\neg\rho_1$ and its negation (one tape bit may be added for this). Take $201$ copies with disjoint tapes, let $F'$ be the AND of the $201$ flags and $R'$ the majority of the $201$ outputs, computed by a sorting network of AND and OR gates. Given $F'=1$ the copies are independent, since their tapes are and the conditioning event is a product, and each is correct with probability at least $\frac23$. By Hoeffding's inequality \cite{hoeffding} the majority is wrong with probability at most $e^{-2\cdot201\cdot(1/6)^2}=e^{-201/18}<\frac1{100}$. Also $\Prob(F'=1)=\Prob(F=1)^{201}>0$.
+\end{proof}
+
+\subsection{Penalties and signs}
+
+Give the circuit $\mathcal C_\ell$ one Boolean variable $u_i\in\{0,1\}$ for each wire, $1\le i\le n-1$, in the order: the inputs $u_1,\dots,u_\ell$, the tape wires, the gates. Write $i_F$ and $i_R$ for the indices of $F'$ and $R'$, and $g$ for the number of gates. Define
+\[
+\mathcal P(u)=\sum_{u''=u\wedge u'}\bigl(uu'-2uu''-2u'u''+3u''\bigr)+\sum_{u''=\neg u}\bigl(1-u-u''+2uu''\bigr)+\bigl(1-u_{i_F}\bigr),
+\]
+the sums running over the gates, with $u,u',u''$ standing for the variables of the wires involved.
+
+\begin{lemma}[Penalty]\label{lem:penalty}
+$\mathcal P(u)$ is a nonnegative integer for every $u\in\{0,1\}^{n-1}$. Fix $w\in\{0,1\}^\ell$. The assignments $u$ with $u_i=w_i$ for $i\le\ell$ and $\mathcal P(u)=0$ are exactly the computations of $\mathcal C_\ell$ on $w$ and a tape $\rho$ with $F'(w,\rho)=1$, and $\rho\mapsto u$ is a bijection from these tapes onto them.
+\end{lemma}
+
+\begin{proof}
+For an AND gate, if $u''=0$ the term is $uu'$, which vanishes exactly when $u\wedge u'=0$; if $u''=1$ it equals $3,1,0$ for $u+u'=0,1,2$. If both inputs are the same wire, the term is $u-4uu''+3u''$, equal to $0,3,1,0$ at $(u,u'')=(0,0),(0,1),(1,0),(1,1)$. For a NOT gate the term equals $(u''+u-1)^2$ on $\{0,1\}^2$. So every term is a nonnegative integer that vanishes exactly when the gate is respected, and the last term vanishes exactly when the flag is raised. A tape determines the values of all gates, which gives the bijection.
+\end{proof}
+
+Now introduce signs $S_0,\dots,S_{n-1}\in\{-1,1\}$: one \emph{reference} sign $S_0$ and one sign per variable, and put $u_i=\frac12(1+S_iS_0)$.
+
+\begin{lemma}[Homogeneous form]\label{lem:homog}
+There are integers $C_0$ and $J_{ik}$, $0\le i<k\le n-1$, computable in polynomial time from $\mathcal C_\ell$, such that for all $S\in\{-1,1\}^n$
+\[
+4\mathcal P\bigl(u(S)\bigr)=C_0+\sum_{0\le i<k\le n-1}J_{ik}S_iS_k,
+\qquad\sum_{i<k}|J_{ik}|\le21g+2.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal P$ as a polynomial that is linear in each variable, using $u^2=u$. Since $S_0^2=1$, for $1\le i\ne k$ we have $4u_iu_k=1+S_iS_0+S_kS_0+S_iS_k$ and $4u_i=2+2S_iS_0$. So a quadratic monomial with coefficient $\alpha$ contributes $\alpha$ to $C_0$ and to three pair coefficients, and a linear monomial with coefficient $\alpha$ contributes $2\alpha$ to $C_0$ and to one pair coefficient. The absolute values contributed to the pair coefficients are at most $3+6+6+6=21$ for an AND gate (and $20$ when its two inputs coincide), $2+2+6=10$ for a NOT gate and $2$ for the flag; the triangle inequality gives the bound.
+\end{proof}
+
+Since $(S_iS_0)(S_kS_0)=S_iS_k$, only products of two signs occur: the penalty is a quadratic energy of an Ising system on the signs, invariant under reversing all of them.
+
+\subsection{The weight of the signs}
+
+The boundary of Section~\ref{sec:hardness} will produce the following weight on $\{-1,1\}^n$, for a source input $w\in\{0,1\}^\ell$, signs $d_0=1$ and $d_i=2w_i-1$ for $1\le i\le\ell$, an integer $K\ge1$, numbers $g_+>g_->0$, written $g(1)=g_+$ and $g(-1)=g_-$, and $v\in(0,1)$:
+\begin{equation}\label{eq:psi}
+\Psi(S)=\prod_{i=0}^{\ell}g(d_iS_i)^K\prod_{0\le i<k\le n-1}\bigl(1+v^2\eps_{ik}S_iS_k\bigr)^{K|J_{ik}|},
+\end{equation}
+where $\eps_{ik}=-\operatorname{sign}J_{ik}$ (the factors with $J_{ik}=0$ equal $1$). The product over $i$ comes from pins, which favour $S_i=d_i$, and the product over pairs from mediating planes. Call $S$ \emph{valid} if $S_i=d_i$ for $0\le i\le\ell$ and $\mathcal P(u(S))=0$. Put $\kappa=\artanh(v^2)$.
+
+\begin{lemma}[Valid runs have equal weight]\label{lem:valid}
+Suppose that $g_-/g_+\le\frac12$, $\kappa\ge\frac1{16}$, and $\Prob(F'=1)>0$ on the input $w$. Let $S$ be drawn with probability proportional to $\Psi$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item all valid $S$ have the same weight, the largest value of $\Psi$;
+\item every other $S$ has weight at most $e^{-K/4}$ times that value, so $\Prob(S\text{ is not valid})\le2^ne^{-K/4}$;
+\item given that $S$ is valid, $\frac12(1+S_{i_R})$ has the law of $R'(w,\rho)$ given $F'(w,\rho)=1$, for uniform $\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $0<\alpha<1$, a factor $1+\alpha\cdot(\pm1)$ equals $1+\alpha$ when the sign is $+1$ and $(1+\alpha)e^{-2\artanh\alpha}$ when it is $-1$, because $\frac{1-\alpha}{1+\alpha}=e^{-2\artanh\alpha}$. Applying this to the factors of the product over pairs in \eqref{eq:psi}, and writing $g(d_iS_i)=g_+e^{-\ln(g_+/g_-)\one\{S_i\ne d_i\}}$ in the product over $i$, gives $\Psi(S)=\Psi_0e^{-\mathrm{cost}(S)}$, with $\Psi_0$ independent of $S$ and
+\[
+\mathrm{cost}(S)=K\ln\frac{g_+}{g_-}\sum_{i=0}^\ell\one\{S_i\ne d_i\}+2\kappa K\sum_{i<k}|J_{ik}|\,\one\{\eps_{ik}S_iS_k=-1\}.
+\]
+Since $|J_{ik}|\one\{\eps_{ik}S_iS_k=-1\}=\frac12(|J_{ik}|+J_{ik}S_iS_k)$, Lemma~\ref{lem:homog} turns the last sum into $\kappa K\bigl(\sum|J_{ik}|-C_0\bigr)+4\kappa K\,\mathcal P(u(S))$. So
+\[
+\mathrm{cost}(S)=C_\ast+K\ln\frac{g_+}{g_-}\sum_{i=0}^\ell\one\{S_i\ne d_i\}+4\kappa K\,\mathcal P(u(S))
+\]
+with a constant $C_\ast$. Every term after $C_\ast$ is nonnegative, and all vanish exactly on the valid $S$, which exist because some tape is flagged (Lemma~\ref{lem:penalty}). This proves (a). If $S$ is not valid, at least one term is positive: a pinned sign $S_i\ne d_i$ costs at least $K\ln2\ge\frac K4$, and $\mathcal P\ge1$ costs at least $4\kappa K\ge\frac K4$. So the weight of $S$ is at most $e^{-K/4}$ times the largest, and the at most $2^n$ such $S$ together weigh at most $2^ne^{-K/4}$ times one valid $S$. For (c), a valid $S$ has $S_0=1$, so $u_i=\frac12(1+S_i)$, $u_i=w_i$ for $i\le\ell$ and $\mathcal P(u)=0$; by Lemma~\ref{lem:penalty} the valid $S$ correspond bijectively to the flagged tapes, and by (a) they are equally likely, so $u$ is the computation on a uniform flagged tape and $u_{i_R}=R'$.
+\end{proof}
+
+The point of (a) is that the weight is flat on the valid set, however few valid runs there are: one surviving tape among $2^{\ell'}$ is selected with the same accuracy as many. The last identity is the algebra of a mediating plane (Figure~\ref{fig:mechanism}).
+
+\begin{lemma}[Summing a mediating sign]\label{lem:mediator}
+For real $\alpha,\alpha'$ and $S,S'\in\{-1,1\}$, $\frac12\sum_{Y=\pm1}(1+\alpha SY)(1+\alpha'S'Y)=1+\alpha\alpha'SS'$. In particular $1+v^2\eps S_iS_k=e^{\kappa\eps S_iS_k}/\cosh\kappa$, with a constant independent of $S_i$, $S_k$ and $\eps$.
+\end{lemma}
+
+\begin{proof}
+Expand: the terms linear in $Y$ cancel and $Y^2=1$. Since $\eps S_iS_k\in\{-1,1\}$, $e^{\kappa\eps S_iS_k}=\cosh\kappa\,(1+\eps S_iS_k\tanh\kappa)$.
+\end{proof}

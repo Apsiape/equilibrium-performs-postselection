@@ -1,0 +1,137 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.} Whoever knows the energy function of a lattice model, its temperature and the state of the surface of a finite sample can in principle predict every equilibrium property of the sample: the Gibbs distribution is an explicit formula. The formula is a sum over exponentially many configurations, and the question is how hard the prediction is. In the known hard cases the difficulty is carried by an input interaction: the couplings of a spin glass at zero temperature \cite{barahona}, the graph on which a partition function is evaluated \cite{sly,slysun,gjm}, or an energy function built from a circuit \cite{cbb}; at zero temperature a boundary suffices \cite{vEB}. When the material is fixed and translation invariant and the temperature is fixed and positive, only the size and the boundary of the sample remain as data. The size alone, given in unary, cannot carry an NP-hard problem unless P${}={}$NP, since a problem with one instance per size is then sparse \cite{mahaney,lms}; and for many models at low temperature with uniform or periodic boundary conditions, cluster expansions give efficient algorithms \cite{hpr,bchpt}. This paper asks: \emph{for one fixed material at one fixed positive temperature, can the boundary condition make a local equilibrium prediction hard, and how hard exactly?}
+
+\paragraph{The answer.} It can, at an ordinary energy scale, and the complexity is pinned exactly. We construct one translation-invariant nearest-neighbour model on $\Z^3$ whose sites carry four Ising bits and whose energies are integers of magnitude at most $10$. At every rational temperature $T\in[0.684,1.023]$, deciding from the state of the six faces of a cube whether the equilibrium mean of one bit at its centre is at least $\frac14$ or at most $-\frac14$ is complete for the class PromisePostBPP (Theorem~\ref{thm:A}), and the hard cubes have a side polynomial in the size of the encoded computation (Theorem~\ref{thm:B}). The temperature is of the order of the couplings: every energy is at most $10\,T$ for $T\ge1$ and at most $15\,T$ on the whole band, although the two-dimensional magnets that carry the computation are well inside their ordered phase (limit (i) below). PromisePostBPP, also called $\mathrm{BPP}_{\rm path}$ \cite{hht,aaronson}, consists of the problems decided by polynomial-time randomized algorithms that may condition on an event of positive but possibly exponentially small probability. It contains NP and Merlin--Arthur (MA) and lies inside $\mathrm{BPP}^{\rm NP}$, in the third level of the polynomial hierarchy \cite[Lemma~4]{bdot}. So the centre spin is NP-hard to predict, and the matching upper bound says that no harder problem can be encoded in this way. One reduction serves the whole band: the boundary it produces does not depend on $T$, and on it the centre mean exceeds $\frac34$ in absolute value at every temperature of the band, so a measurement of the mean to within $\frac14$ would decide the instance.
+
+\subsection{The model and the main theorem}\label{sec:main}
+
+A site of $\Z^3$ carries two occupation bits $o_A,o_B\in\{0,1\}$ and two signs $\sigma_A,\sigma_B\in\{-1,1\}$; $\Sigma$ is the set of these $16$ states. The \emph{collapsed spins} of a site are $a=o_A\sigma_A$ and $b=o_B\sigma_B$ in $\{-1,0,1\}$. A site with $a=0$ is \emph{$A$-vacant}, one with $b=0$ is \emph{$B$-vacant}, and one with $a=b=0$ is \emph{doubly vacant}; the two signs of a doubly vacant site form its \emph{colour}. Let $D(s,s')=-5$ if $s=s'\ne0$ and $D(s,s')=4$ otherwise. The energy is $H=\sum_{x\in\Z^3}\bigl(E_0(x)+E_1(x,x+e_1)+E_2(x,x+e_2)+E_3(x,x+e_3)\bigr)$, where unprimed quantities refer to $x$ and primed ones to the neighbour $x+e_d$ of the term $E_d$,
+\begin{equation}\label{eq:H}
+\begin{gathered}
+E_0=2(2-o_A-o_B)+\sigma_B\,\one\{o_A=1,\,o_B=0\},\qquad E_1=D(b,b'),\qquad E_2=D(a,a'),\\
+E_3=D(a,a')+D(b,b')+\one\{o_A=o_B=0\}\,C(\sigma_A,\sigma_B;\,a'b'),
+\end{gathered}
+\end{equation}
+and $C$ is the colour energy of Table~\ref{tab:colour}. The bits label the sixteen states, and $H$ is a nearest-neighbour function of the states, not a sum of products of bits. All energies are integers in $[-10,10]$: $E_0\in\{0,\dots,4\}$, $E_1,E_2\in\{-5,4\}$ and $E_3\in\{-10,-1,7,8,9\}$. The measured spin is $\sigma_A$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+colour & $(\sigma_A,\sigma_B)$ & $a'b'=-1$ & $a'b'=0$ & $a'b'=1$\\
+\midrule
+$N$ (neutral) & $(-1,-1)$ & $1$ & $1$ & $1$\\
+$D$ & $(-1,1)$ & $-1$ & $1$ & $-1$\\
+$C_+$ (contact of sign $+1$) & $(1,-1)$ & $1$ & $-1$ & $-1$\\
+$C_-$ (contact of sign $-1$) & $(1,1)$ & $-1$ & $-1$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The colour energy $C(\sigma_A,\sigma_B;a'b')$ that a doubly vacant site adds to the vertical bond above it, as a function of the product $a'b'$ of the collapsed spins of the site above. Every column contains two entries $+1$ and two entries $-1$.}\label{tab:colour}
+\end{table}
+
+For odd $L$ let $\Lambda_L=\{1,\dots,L\}^3$, with centre $c=(\frac{L+1}2,\frac{L+1}2,\frac{L+1}2)$, and let $\partial\Lambda_L$ be the set of the $6L^2$ sites outside $\Lambda_L$ that have a nearest neighbour in $\Lambda_L$: the six faces of the surrounding shell. A \emph{boundary word} is an $\omega\in\Sigma^{\partial\Lambda_L}$, written as a list of $6L^2$ four-bit letters, and $\langle\cdot\rangle_{L,\omega,T}$ is the Gibbs measure on $\Sigma^{\Lambda_L}$ at temperature $T$ with boundary condition $\omega$ (Section~\ref{sec:model}). PromisePostBPP and reductions between promise problems are defined in Section~\ref{sec:circuits}.
+
+\begin{mainthm}[The centre sign is complete for postselected computation]\label{thm:A}
+Fix a rational $T\in[0.684,1.023]$, and let $\Centre_T$ be the promise problem: given an odd $L$ and a boundary word $\omega\in\Sigma^{\partial\Lambda_L}$, answer yes if $\langle\sigma_A(c)\rangle_{L,\omega,T}\ge\frac14$ and no if $\langle\sigma_A(c)\rangle_{L,\omega,T}\le-\frac14$. Then $\Centre_T$ is $\PostBPP$-complete under deterministic polynomial-time many-one reductions. In particular it is NP-hard.
+\end{mainthm}
+
+The instance is the boundary word alone, whose length of $24L^2$ bits also fixes $L$; the lattice, the energy table, the temperature and the measured bit are fixed. In the positive-temperature hard problems recalled above, the input is instead a set of couplings, a graph or an energy function. The hardness half of Theorem~\ref{thm:A} holds at every real $T$ in the band, and the membership half at every $T>0$ for which $e^{-1/T}$ can be computed to $k$ bits in time polynomial in $k$ (Section~\ref{sec:membership}).
+
+\paragraph{The mechanism.} The $a$-spins have bonds only in the directions $e_2,e_3$ and the $b$-spins only in $e_1,e_3$, so the cube is filled with two perpendicular families of two-dimensional magnets: planes of $a$-spins normal to the $x$-axis and planes of $b$-spins normal to the $y$-axis. A vacancy costs energy and cuts the bonds of its spin, so each plane is a diluted Ising magnet, and at these temperatures it is in its ordered phase. Its edges are free, so it is mostly up or mostly down with probability $\frac12$ each: its overall sign, the \emph{free sign}, is a logical bit. A doubly vacant site adds to the vertical bond above it an energy that depends on its colour and on the product $a'b'$ of the spins above it (Table~\ref{tab:colour}). Inside the cube the colour is summed over, and since every column of the table has two entries of each sign, the sum does not depend on $a'b'$: the colours cancel exactly and the planes are independent. On the bottom face of the shell the colour is frozen, and the colour $C_\eps$ favours $\eps a'b'=1$. It is a \emph{contact}: it favours agreement ($\eps=1$) or disagreement ($\eps=-1$) of the signs of the two planes that cross just above it (Figure~\ref{fig:mechanism}). A plane crossing two others and contacted at both crossings couples their signs, with a strength that is the same for every such plane because the edge spins of all planes carry thermal noise with a common law (Section~\ref{sec:square}). With these couplings, and with \emph{pins}, frozen occupied letters on a side face that favour one sign of the plane behind them, the boundary writes any quadratic energy with integer coefficients among the signs, and we choose the energy that charges every inconsistent step of a randomized circuit. The Boltzmann weight then makes invalid runs of the circuit exponentially unlikely and gives all valid runs exactly the same weight, and the output is the sign of the plane through the centre. Equilibrium performs the postselection: even if the flag is raised once in $2^{100}$ runs, the equilibrium law of the signs is, up to a small error, the law of the run given its flag.
+
+\paragraph{What it means, and its limits.} The result places a finite-volume equilibrium question, at a fixed positive temperature of the order of the couplings and to a constant accuracy, in an exact complexity class for one material. Earlier undecidability results for lattice models, including ours, concern infinite volume or temperatures tending to zero \cite{dmorder,dmnoise,dmrobust}; complexity can live where computability cannot, in a finite sample at a fixed temperature. The limits are these. (i) The planes are in their ordered phase, and their order is the resource: the coupling between occupied neighbours in a plane is $\frac92$ in units of $T$ at $T=1$, and between $4.4$ and $6.6$ on the band, ten to fifteen times the critical coupling $\frac12\ln(1+\sqrt2)\approx0.44$ of the square-lattice Ising model. Each species interacts only within its own planes, so the bulk is two stacks of mutually independent two-dimensional magnets; nothing is claimed about the isotropic three-dimensional Ising ferromagnet. (ii) The energy is a table on pairs of sixteen-state letters, not a sum of bilinear couplings between bits, and the input fixes all four bits of every boundary site. (iii) The hard boundaries, the words produced by the reduction of Theorem~\ref{thm:B}, are engineered patterns of contacts and pins on two faces of an otherwise neutral surface; nothing is claimed about typical boundaries. (iv) The theorem concerns the equilibrium distribution, not the time any dynamics needs to reach it. (v) The hard cubes are large: their side is of the order of the fourth power of the size of the encoded circuit, with large constants. (vi) The hardness is not stable under small changes of the energy table. It rides on the exact up-down symmetry of each plane, a tie between two phases, and an arbitrarily weak field on the occupied measured spins breaks the tie and makes every sufficiently large cube answer ``positive'', whatever its boundary (Theorem~\ref{thm:C}). This is the pattern by which a weak field erases a robust undecidable readout in \cite{dmweak}.
+
+\paragraph{The obvious objection.} At a fixed positive temperature correlations decay, so the centre should feel only the nearby boundary, and an expansion should compute its mean. This intuition fits a unique phase; Theorem~\ref{thm:C} shows that in a field every large cube has a positive centre mean. Without a field each plane has two coexisting phases, and the influence of its edge on its sign does not decay with distance: a contact anywhere on the edge of a plane is felt at its centre. The construction uses exactly this long-range variable, one bit per plane, and the hardness comes from the global constraint problem among these bits. Nor is the bulk frustrated: once the colours are summed, every interaction inside the cube is a ferromagnetic bond within one plane, and for ferromagnetic Ising systems in a uniform field approximate counting is efficient \cite[Theorem~5, p.~1096]{jerrumsinclair}. All frustration is written by the surface, which acts on pairs of distant planes as signed couplings rather than as fields. Finally, the boundary does not contain the answer in any usable form: it contains a randomized circuit whose flagged runs may have exponentially small probability, and a deterministic polynomial-time algorithm for the centre sign would give P${}={}$NP.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.55cm,0.38cm)},z={(0cm,1cm)},scale=0.78]
+ \draw[gray] (0,0,0) -- (4,0,0) -- (4,4,0);
+ \draw[gray,dashed] (0,0,0) -- (0,4,0) -- (4,4,0);
+ \fill[blue!40,opacity=0.35] (1.3,0,0) -- (1.3,4,0) -- (1.3,4,3.6) -- (1.3,0,3.6) -- cycle;
+ \fill[blue!40,opacity=0.35] (2.9,0,0) -- (2.9,4,0) -- (2.9,4,3.6) -- (2.9,0,3.6) -- cycle;
+ \fill[orange!60,opacity=0.4] (0,2.2,0) -- (4,2.2,0) -- (4,2.2,3.6) -- (0,2.2,3.6) -- cycle;
+ \draw[blue!60!black] (1.3,0,0) -- (1.3,4,0) -- (1.3,4,3.6) -- (1.3,0,3.6) -- cycle;
+ \draw[blue!60!black] (2.9,0,0) -- (2.9,4,0) -- (2.9,4,3.6) -- (2.9,0,3.6) -- cycle;
+ \draw[orange!70!black] (0,2.2,0) -- (4,2.2,0) -- (4,2.2,3.6) -- (0,2.2,3.6) -- cycle;
+ \draw[very thick,black!70] (1.3,2.2,0) -- (1.3,2.2,3.6);
+ \draw[very thick,black!70] (2.9,2.2,0) -- (2.9,2.2,3.6);
+ \fill[red!75!black] (1.3,2.2,0) circle (2.4pt);
+ \fill[red!75!black] (2.9,2.2,0) circle (2.4pt);
+ \fill[green!50!black] (1.3,0,2.3) circle (2.4pt);
+ \node[green!40!black,left] at (1.25,0,2.3) {\scriptsize pin};
+ \draw[gray] (0,0,0) -- (0,0,3.6) -- (4,0,3.6) -- (4,0,0);
+ \draw[gray] (4,0,3.6) -- (4,4,3.6) -- (4,4,0);
+ \draw[gray] (0,0,3.6) -- (0,4,3.6) -- (4,4,3.6);
+ \draw[gray,dashed] (0,4,0) -- (0,4,3.6);
+ \node[blue!50!black,above] at (1.3,4,3.6) {\small $A_{\xi_i}$};
+ \node[blue!50!black,above] at (2.9,4,3.6) {\small $A_{\xi_k}$};
+ \node[orange!70!black,right] at (4,2.2,3.0) {\small $B_{y_j}$};
+ \node[red!75!black,below] at (1.3,2.2,-0.08) {\scriptsize $C_+$};
+ \node[red!75!black,below] at (2.9,2.2,-0.08) {\scriptsize $C_\eps$};
+ \draw[->] (-1.6,0,0) -- (-1.0,0,0) node[right] {\scriptsize $x$};
+ \draw[->] (-1.6,0,0) -- (-1.6,0.9,0) node[above right] {\scriptsize $y$};
+ \draw[->] (-1.6,0,0) -- (-1.6,0,0.6) node[above] {\scriptsize $z$};
+ \node at (2,0,-1.0) {\small (a) planes, contacts and a pin};
+\end{tikzpicture}
+\hspace{1.2cm}
+\begin{tikzpicture}[scale=0.95]
+ \node[circle,draw=blue!60!black,fill=blue!15,minimum size=0.9cm] (Si) at (0,0) {$S_i$};
+ \node[circle,draw=orange!70!black,fill=orange!20,minimum size=0.9cm] (Y) at (2.2,1.5) {$Y_j$};
+ \node[circle,draw=blue!60!black,fill=blue!15,minimum size=0.9cm] (Sk) at (4.4,0) {$S_k$};
+ \draw[thick] (Si) -- node[above left] {\small $1+vS_iY_j$} (Y);
+ \draw[thick] (Y) -- node[above right] {\small $1+v\eps S_kY_j$} (Sk);
+ \draw[thick,dashed,->] (0.6,-0.9) -- (3.8,-0.9);
+ \node at (2.2,-1.35) {\small sum over $Y_j=\pm1$: \ $1+v^2\,\eps\,S_iS_k$};
+ \node at (2.2,-2.3) {\small (b) one mediating plane};
+\end{tikzpicture}
+\caption{(a) The $a$-spins form planes $A_x$ normal to the $x$-axis (blue), the $b$-spins planes $B_y$ normal to the $y$-axis (orange); each is a diluted Ising square with free edges, in its ordered phase, and its sign is a free bit. The plane $B_{y_j}$ crosses $A_{\xi_i}$ and $A_{\xi_k}$ along two vertical lines. On the bottom face two frozen doubly vacant letters (red), contacts of colours $C_+$ and $C_\eps$, act on the product $ab$ of the spins just above them; a pin (green) on the face $y=0$ favours one sign of the plane behind it. (b) Averaged over the thermal noise at the edges, the two contacts give factors proportional to $1+vS_iY_j$ and $1+v\eps S_kY_j$, where $S_i,S_k,Y_j$ are the signs of the three planes and $v$ is the same for every contact (Proposition~\ref{prop:comparison}); summing over $Y_j$ leaves $1+v^2\eps S_iS_k\propto e^{\kappa\eps S_iS_k}$. Many mediating planes write a quadratic energy that vanishes exactly on the valid runs of a circuit (Section~\ref{sec:programming}).}\label{fig:mechanism}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}@{}}
+\toprule
+Setting & Input & Temperature & Complexity \\
+\midrule
+bounded tiling, one fixed tile set \cite[Theorem~1]{vEB} & the boundary of a square & zero & NP-complete \\
+Ising spin glasses \cite{barahona} & the couplings & zero & ground state NP-hard \\
+antiferromagnetic two-spin systems on regular graphs \cite{sly,slysun} & the graph & fixed, non-uniqueness & no efficient approximate counting unless NP${}={}$RP \\
+circuit energies with boundary inputs \cite{cbb} & the energy function & positive & PromiseMA-complete \\
+one fixed translation-invariant rule \cite{gottesmanirani,lms} & the size only & zero & NEXP-complete in binary; in unary not NP-hard unless P${}={}$NP \\
+Potts and related models on $\Z^d$ \cite{hpr,bchpt} & the size; uniform or periodic boundary & fixed, low & efficient approximate counting and sampling \\
+\midrule
+this paper: one fixed model on $\Z^3$, $16$ states, energies at most $10$ & the boundary of a cube & fixed, in $[0.684,1.023]$ & PromisePostBPP-complete (Theorems~\ref{thm:A}, \ref{thm:B}) \\
+an eleven-state table & the boundary of a cube & $1/\ln\varphi$ only & PromisePostBPP-complete (Theorem~\ref{thm:D}) \\
+either, in an arbitrarily weak field & the boundary of a cube & the same & in P (Theorems~\ref{thm:C}, \ref{thm:D}) \\
+\bottomrule
+\end{tabular}
+\caption{Where the difficulty of predicting equilibrium sits: results from the literature, described only as they bear on the input and the temperature, and, below the line, this paper.}\label{tab:landscape}
+\end{table}
+
+\subsection{Further results}\label{sec:further}
+
+The hardness comes from one reduction that does not depend on the temperature.
+
+\begin{mainthm}[One boundary for the whole band]\label{thm:B}
+For every promise problem $\Pi$ in $\PostBPP$ there is a deterministic polynomial-time map $w\mapsto(L,\omega)$ such that, for every $T\in[0.684,1.023]$, $\langle\sigma_A(c)\rangle_{L,\omega,T}>\frac34$ if $w$ is a yes-instance of $\Pi$ and $\langle\sigma_A(c)\rangle_{L,\omega,T}<-\frac34$ if $w$ is a no-instance. Moreover, $L$ and the positions of all letters of $\omega$ other than the neutral letter depend only on the length of $w$, these letters lie on two faces of the shell, and the bits of $w$ enter only as the signs of some of them.
+\end{mainthm}
+
+The neutral letter, contacts and pins are defined in Section~\ref{sec:programmed}. The side $L$ is of the order of the fourth power of the size of a circuit for $\Pi$ (Section~\ref{sec:proofB}). The next theorem shows that the hardness rests on an exact tie.
+
+\begin{mainthm}[An arbitrarily weak field removes the hardness]\label{thm:C}
+Let $T\in[0.684,1.023]$ and $h>0$, and add $-h\,a=-h\,o_A\sigma_A$ to the one-site energy. There is $L_0=L_0(h,T)$ such that $\langle\sigma_A(c)\rangle_{L,\omega,T}>\frac34$ in the modified model for every odd $L\ge L_0$ and every $\omega\in\Sigma^{\partial\Lambda_L}$. So for the modified model the promise problem is in P.
+\end{mainthm}
+
+The four-bit table works on a band because its colour sum is independent of the neighbouring spins at every temperature. A smaller table achieves the cancellation at one temperature only. The \emph{eleven-state table} has the eight letters $(a,b)\in\{-1,0,1\}^2\setminus\{(0,0)\}$ and three doubly vacant letters $N,C_+,C_-$ (Section~\ref{sec:eleven}).
+
+\begin{mainthm}[Eleven states at one temperature]\label{thm:D}
+Let $\varphi=\frac{1+\sqrt5}2$ and $T_\varphi=1/\ln\varphi\approx2.078$. For the eleven-state table, whose energies are integers with $\max|E|/T_\varphi=20\ln\varphi<9.63$, Theorems~\textup{\ref{thm:A}}, \textup{\ref{thm:B}} and~\textup{\ref{thm:C}} hold at the single temperature $T_\varphi$ in place of the band, with the measured spin $h=a$ if $a\ne0$ and $h=1$ if $a=0$. At every other temperature its colours do not cancel.
+\end{mainthm}
+
+We claim no quantum version: the natural transverse-field decoration breaks the colour cancellation (Section~\ref{sec:quantum}).
+
+\paragraph{Relation to earlier work.} That a question about a conditional probability with a constant gap, given evidence of positive probability, is complete for postselected computation is essentially the definition of the class \cite{hht,aaronson,kuperberg}; Dagum and Luby proved the corresponding NP-hardness for Bayesian networks \cite{daguml}. What the paper adds is a physical realization of this fact by one fixed translation-invariant nearest-neighbour material with sixteen states per site and energies of the order of the temperature, with the boundary word as the only input, at every temperature of a band, with a constant margin, together with the field that removes it (Section~\ref{sec:discussion}). The marked polymer gas and the patch coupling of Section~\ref{sec:square} are standard low-temperature tools; the device specific to this construction is a vacancy colour whose sum over its values is exactly neutral in the bulk while its frozen rows on the surface are signed.
+
+\paragraph{Reading guide.} Section~\ref{sec:model} defines the finite-volume measures and shows that the colours cancel, so that for the boundary words we use the model reduces to independent dilute Ising squares reweighted by surface factors; it also defines the eleven-state table. Section~\ref{sec:square} proves the one estimate of statistical mechanics in the paper, which can be read as a black box: in a free dilute square at low temperature, well-separated edge spins are, up to a small error, a common fair sign times independent noises with a common law (Proposition~\ref{prop:square}). Section~\ref{sec:programming} writes a postselected computation as a quadratic energy among signs, Section~\ref{sec:hardness} places it on the boundary and proves Theorem~\ref{thm:B} and the hardness in Theorem~\ref{thm:A}, Section~\ref{sec:membership} proves the upper bound, Section~\ref{sec:field} proves Theorem~\ref{thm:C} and explains why no quantum version is claimed, and Section~\ref{sec:discussion} discusses prior work. Theorem~\ref{thm:D} is proved alongside.

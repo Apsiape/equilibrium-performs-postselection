@@ -1,0 +1,109 @@
+\section{How accurately a dilute square carries one sign}\label{sec:square}
+
+The reduction conditions on events of exponentially small probability, so a one-point estimate of the magnetization does not suffice: we need a joint description of all the spins that the boundary touches, accurate enough to survive a reweighting by many contact factors. Throughout this section $r\ge1$ and $L>100r$ are integers, $Q=[1,L]^2\subset\Z^2$, $E(Q)$ is its set of nearest-neighbour edges, $0<u\le1$, $0<t\le\frac1{6000}$, and $\mu_Q=\mu_Q^{u,t}$. Distances are in the maximum norm $\|\cdot\|_\infty$. On the band of Theorem~\ref{thm:A}, $u_A,u_B\le1$ (both decrease in $\beta$ and are below $\frac12$ at $T=1.023$) and $t=e^{-9/T}\le e^{-9/1.023}<\frac1{6000}$; for the eleven-state table, $u=1$ and $t=\varphi^{-19}<\frac1{9000}$.
+
+\begin{proposition}[Square estimate]\label{prop:square}
+Let $p_1,\dots,p_M\in Q$ be \emph{probes}: each is either a side point of $Q$ at distance at least $40r$ from every corner of $Q$, or a point at distance at least $40r$ from every side of $Q$, and $\|p_l-p_{l'}\|_\infty\ge40r$ for $l\ne l'$. There are random variables $s$, $S$, $X_1,\dots,X_M$ on one probability space such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $s$ has law $\mu_Q$, $S$ is a fair sign, and $S,X_1,\dots,X_M$ are independent, with values $X_l\in\{-1,0,1\}$;
+\item the law of $X_l$ depends only on $r$, $u$, $t$ and on whether $p_l$ is a side point, and $\Prob(X_l\ne1)\le\frac1{100}$;
+\item $\Prob\bigl(s(p_l)\ne S X_l\text{ for some }l\bigr)\le2|E(Q)|\,2^{-r}$.
+\end{enumerate}
+\end{proposition}
+
+The law of $X_l$ is never computed; what matters is that one law serves every side probe of every square with the same $L$, $u$ and $t$. By (b) its mean is at least $1-\frac2{100}=0.98$.
+
+\subsection{Ghost signs and a marked polymer gas}
+
+A \emph{completion} of $s\in\{-1,0,1\}^Q$ is a $\hat s\in\{-1,1\}^Q$ equal to $s$ off $V(s)$: each vacancy is given a ghost sign. For a set $V$ of sites let $\Star(V)$ be the set of edges of $Q$ with an endpoint in $V$, and for $\hat s\in\{-1,1\}^Q$ let $\Delta(\hat s)$ be the set of edges on which $\hat s$ disagrees.
+
+\begin{lemma}[Ghost signs]\label{lem:ghost}
+For every completion $\hat s$ of $s$, $\bad(s)=\Delta(\hat s)\cup\Star(V(s))$. Hence, if $s$ has law $\mu_Q$ and $\hat s$ is a uniformly random completion of it, the pair $(\hat s,V(s))$ has the law on $\{-1,1\}^Q\times2^Q$ proportional to $(u/2)^{|V|}t^{|\Delta(\hat s)\cup\Star(V)|}$, and $s=\hat s\,\one_{Q\setminus V}$.
+\end{lemma}
+
+\begin{proof}
+An edge with no endpoint in $V(s)$ is bad exactly when $s$, equivalently $\hat s$, disagrees on it; an edge with an endpoint in $V(s)$ is bad and lies in $\Star(V(s))$. A pair $(\hat s,V)$ arises from exactly one $s$, namely $\hat s\,\one_{Q\setminus V}$, with probability $\mu_Q(s)2^{-|V|}$, which is proportional to $u^{|V|}t^{|\bad(s)|}2^{-|V|}$.
+\end{proof}
+
+A \emph{plaquette} is the set of four edges of a unit square of $Q$. A set $F\subset E(Q)$ is \emph{admissible} if every plaquette contains an even number of edges of $F$.
+
+\begin{lemma}[Disagreement sets]\label{lem:admissible}
+$F=\Delta(\hat s)$ for some $\hat s\in\{-1,1\}^Q$ if and only if $F$ is admissible, and then for exactly two configurations, $\hat s$ and $-\hat s$. Moreover $\Delta(\hat s\hat s')=\Delta(\hat s)\triangle\Delta(\hat s')$.
+\end{lemma}
+
+\begin{proof}
+Around the four edges of a plaquette the sign changes an even number of times, so $\Delta(\hat s)$ is admissible. Conversely, let $F$ be admissible and set $\hat s(x)=(-1)^j$, where $j$ is the number of edges of $F$ on a lattice path in $Q$ from $(1,1)$ to $x$. Two such paths differ, modulo $2$, by a closed path, whose edge set modulo $2$ is a sum of cycles of the grid graph; a cycle is the sum modulo $2$ of the plaquettes it encloses, and each plaquette meets $F$ evenly. So $\hat s$ is well defined, and $\Delta(\hat s)=F$. If $\Delta(\hat s)=\Delta(\hat s')$ then $\hat s\hat s'$ has no disagreement, so it is constant on the connected set $Q$. The last statement holds edge by edge.
+\end{proof}
+
+Let $G$ be the graph on $E(Q)$ in which two distinct edges are adjacent if they share a vertex or lie on a common plaquette. An edge shares a vertex with at most $6$ other edges and lies on at most $2$ plaquettes, each of which adds one edge that shares no vertex with it; so the degree of $G$ is at most $8$. The star of a site is nonempty and connected in $G$, and the four edges of a plaquette are pairwise adjacent. A \emph{polymer} is a triple $\gamma=(U_\gamma,F_\gamma,V_\gamma)$ in which $U_\gamma\subset E(Q)$ is nonempty and connected in $G$, $F_\gamma\subset U_\gamma$ is admissible, $V_\gamma$ is a set of sites with $\Star(V_\gamma)\subset U_\gamma$, and $U_\gamma=F_\gamma\cup\Star(V_\gamma)$. Its \emph{weight} is $w(\gamma)=t^{|U_\gamma|}(u/2)^{|V_\gamma|}$. Two polymers are \emph{compatible} if their edge sets are disjoint and no edge of one is adjacent in $G$ to an edge of the other.
+
+\begin{lemma}[Marked polymer gas]\label{lem:gas}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The map sending a pair $(F,V)$, with $F$ admissible and $V\subset Q$, to the family of polymers $\bigl(U_i,\,F\cap U_i,\,\{x\in V:\Star(x)\subset U_i\}\bigr)$, where $U_i$ runs over the connected components in $G$ of $F\cup\Star(V)$, is a bijection onto the families of pairwise compatible polymers, and $(u/2)^{|V|}t^{|F\cup\Star(V)|}$ is the product of the weights. So, in Lemma~\textup{\ref{lem:ghost}}, the family $\Gamma$ of polymers of $(\Delta(\hat s),V(s))$ has the law $\Prob(\Gamma=\{\gamma_1,\dots,\gamma_j\})\propto\prod_iw(\gamma_i)$ on compatible families.
+\item \emph{(Deletion bound.)} Let $\mathcal A$ be any set of polymers and consider the gas on the compatible families of polymers in $\mathcal A$ with weights $\prod w(\gamma)$. For every compatible family $\Gamma_0\subset\mathcal A$, the probability that the gas contains $\Gamma_0$ is at most $\prod_{\gamma\in\Gamma_0}w(\gamma)$.
+\item \emph{(Activity bound.)} For every $U\subset E(Q)$ with $|U|=k$, the sum of $w(\gamma)$ over the polymers $\gamma$ with $U_\gamma=U$ is at most $(3t)^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $U=F\cup\Star(V)$. The star of each $x\in V$ is connected, so it lies in one component; the edges of $F$ on one plaquette are pairwise adjacent, so they lie in one component, and $F\cap U_i$ is admissible. Hence the sets $V_i=\{x\in V:\Star(x)\subset U_i\}$ partition $V$, and $(F\cap U_i)\cup\Star(V_i)=U_i$: each $(U_i,F\cap U_i,V_i)$ is a polymer, and different components give compatible polymers. Conversely, let $\{(U_i,F_i,V_i)\}$ be a compatible family and put $F=\bigcup F_i$, $V=\bigcup V_i$. The edges of a plaquette that lie in $\bigcup U_i$ lie in one $U_i$, so $F$ meets every plaquette evenly; a site in $V_i\cap V_j$ would have its nonempty star in $U_i\cap U_j$, so the $V_i$ are disjoint; and $F\cup\Star(V)=\bigcup U_i$, whose components are the $U_i$, since each is connected and no two are adjacent. The two maps are inverse to each other, and $|U|=\sum|U_i|$, $|V|=\sum|V_i|$. By Lemma~\ref{lem:admissible} each pair $(F,V)$ corresponds to exactly two values of $\hat s$, so the law of Lemma~\ref{lem:ghost} gives the stated law of $\Gamma$. (b) Removing $\Gamma_0$ maps the compatible families containing $\Gamma_0$ injectively to compatible families, and divides the weight by $\prod_{\gamma\in\Gamma_0}w(\gamma)$. (c) There are at most $2^k$ choices of $F_\gamma\subset U$. Every site has at least two incident edges in $Q$, and $U$ has $2k$ edge ends, so at most $k$ sites have their star in $U$, and $\sum_{V}(u/2)^{|V|}\le(1+\frac u2)^k\le(\frac32)^k$. So the sum is at most $t^k2^k(\frac32)^k=(3t)^k$.
+\end{proof}
+
+For a polymer $\gamma$ let $\mathcal R(\gamma)=[x_-,x_+]\times[y_-,y_+]$ be the smallest rectangle containing the endpoints of the edges of $U_\gamma$; it contains $V_\gamma$. Call $\gamma$ \emph{spanning} if $x_+-x_-=L-1$ or $y_+-y_-=L-1$.
+
+\begin{lemma}[Size and orientation]\label{lem:orient}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $U\subset E(Q)$ is connected in $G$ and $|U|=k$, the rectangle spanned by the endpoints of $U$ has both side lengths at most $k$. In particular a polymer with fewer than $L-1$ edges is not spanning.
+\item For a non-spanning polymer $\gamma$ there is exactly one $\chi_\gamma\in\{-1,1\}^Q$ with $\Delta(\chi_\gamma)=F_\gamma$ and $\chi_\gamma=1$ on $Q\setminus\mathcal R(\gamma)$. For a spanning polymer let $\chi_\gamma$ be the configuration with $\Delta(\chi_\gamma)=F_\gamma$ and $\chi_\gamma(1,1)=1$.
+\item If $\Gamma$ has the law of Lemma~\textup{\ref{lem:gas}(a)} and $S$ is an independent fair sign, then $s=\bigl(S\prod_{\gamma\in\Gamma}\chi_\gamma\bigr)\one_{Q\setminus V(\Gamma)}$, with $V(\Gamma)=\bigcup_{\gamma\in\Gamma}V_\gamma$, has law $\mu_Q$.
+\item For every $e\in E(Q)$ and $k\ge1$, at most $64^{k-1}$ sets $U\ni e$ with $|U|=k$ are connected in $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) One edge spans a rectangle with sides at most $1$. An edge adjacent in $G$ to an edge $e$ either shares an endpoint with $e$ or is a translate of $e$ by a unit vector; so adding it to a set of edges that contains $e$ increases each side of the spanned rectangle by at most $1$. Build $U$ edge by edge along a spanning tree. (b) Since $\gamma$ is not spanning, some full column and some full row of $Q$ avoid $\mathcal R(\gamma)$; every point of $Q\setminus\mathcal R(\gamma)$ lies on a full column or a full row avoiding $\mathcal R(\gamma)$, and every such column meets every such row, so $Q\setminus\mathcal R(\gamma)$ is connected. No edge of $F_\gamma$ has an endpoint outside $\mathcal R(\gamma)$, so each of the two configurations with disagreement set $F_\gamma$ (Lemma~\ref{lem:admissible}) is constant on $Q\setminus\mathcal R(\gamma)$, and exactly one of them equals $1$ there. (c) By Lemma~\ref{lem:admissible}, $\Delta(\prod_{\gamma}\chi_\gamma)$ is the disjoint union $F$ of the sets $F_\gamma$, so $S\prod_\gamma\chi_\gamma$ is one of the two configurations with disagreement set $F$, each with probability $\frac12$. By Lemma~\ref{lem:gas}(a) the pair $(S\prod_\gamma\chi_\gamma,V(\Gamma))$ has the law of Lemma~\ref{lem:ghost}, which gives $s$ the law $\mu_Q$. (d) Choose a spanning tree of $U$ in $G$ and walk around it from $e$, crossing each tree edge twice. The walk has $2(k-1)$ steps, each to one of the at most $8$ neighbours in $G$ of the current edge, and it determines $U$; so there are at most $8^{2(k-1)}=64^{k-1}$ such sets.
+\end{proof}
+
+\subsection{Proof of the square estimate}
+
+Two counts are used twice. If a polymer $\gamma$ with $|U_\gamma|=k$ has $x\in\mathcal R(\gamma)$, then by Lemma~\ref{lem:orient}(a) every edge of $U_\gamma$ has both endpoints within distance $k$ of $x$; at most $2(2k+1)^2\le18\cdot3^{k-1}$ edges do (the bound holds at $k=1$, and the left side grows by a factor at most $\frac{25}9$ per step). By Lemma~\ref{lem:orient}(d), Lemma~\ref{lem:gas}(b),(c) and $576\,t\le0.096$, for any gas of Lemma~\ref{lem:gas}(b),
+\begin{equation}\label{eq:noise}
+\Prob\bigl(\text{some polymer }\gamma\text{ of the gas has }x\in\mathcal R(\gamma)\bigr)\le\sum_{k\ge1}18\cdot3^{k-1}\,64^{k-1}(3t)^k=\frac{54\,t}{1-576\,t}<\frac1{100}.
+\end{equation}
+
+For each probe $p_l$ let $\mathcal N_l=\{x\in Q:\|x-p_l\|_\infty\le10r\}$ be its \emph{patch}. Patches are rectangles at mutual distance at least $20r$, and two edges adjacent in $G$ have all their endpoints within distance $2$ of each other. Call a polymer \emph{local} if all the endpoints of the edges of $U_\gamma$ lie in one patch. The rectangle of a local polymer lies in its patch, whose sides are at most $20r<L-1$, so a local polymer is not spanning.
+
+Let $\Gamma_1$ be the gas of all polymers (Lemma~\ref{lem:gas}(a)) and, independently, let $\Gamma_2$ be the gas of the local polymers with the same weights (Lemma~\ref{lem:gas}(b) with $\mathcal A$ the local polymers). Admissibility and stars are still those of $Q$. Local polymers in different patches are always compatible, so $\Gamma_2$ is a product of independent gases, one in each patch. Let $S$ be a fair sign independent of $(\Gamma_1,\Gamma_2)$.
+
+\paragraph{The swap.} Let $\mathcal U$ be the union of the edge sets of all polymers in $\Gamma_1$ and in $\Gamma_2$, and consider the connected components of $\mathcal U$ in $G$. Every polymer of either family lies in one component. Call a component \emph{local} if every polymer of $\Gamma_1$ or $\Gamma_2$ in it is local. Let $\Gamma_1^\ast$ consist of the polymers of $\Gamma_2$ in local components and the polymers of $\Gamma_1$ in the other components, and let $\Gamma_2^\ast$ be defined symmetrically. The polymers of $\Gamma_1^\ast$ are pairwise compatible: inside one component they come from one family, and edges in different components are neither equal nor adjacent. The same holds for $\Gamma_2^\ast$, all of whose polymers are local. The map $(\Gamma_1,\Gamma_2)\mapsto(\Gamma_1^\ast,\Gamma_2^\ast)$ moves whole polymers with their marks; it preserves $\mathcal U$, its components, the list of polymers in each component and hence the set of local components, so it is an involution; and it preserves the product of all the weights. Since the joint law of $(\Gamma_1,\Gamma_2)$ is proportional to this product on pairs of compatible families, $(\Gamma_1^\ast,\Gamma_2^\ast)$ has the same law as $(\Gamma_1,\Gamma_2)$. In particular $\Gamma_1^\ast$ has the law of the full gas, and by Lemma~\ref{lem:orient}(c)
+\[
+s:=\Bigl(S\prod_{\gamma\in\Gamma_1^\ast}\chi_\gamma\Bigr)\one_{Q\setminus V(\Gamma_1^\ast)}
+\]
+has law $\mu_Q$. Define
+\[
+X_l=\one\{p_l\notin V(\Gamma_2)\}\prod_{\gamma\in\Gamma_2,\ p_l\in\mathcal R(\gamma)}\chi_\gamma(p_l).
+\]
+A polymer of $\Gamma_2$ local in another patch has its rectangle, and its marked sites, in that patch, which does not contain $p_l$; so $X_l$ is a function of the polymers of $\Gamma_2$ local in $\mathcal N_l$, and $S,X_1,\dots,X_M$ are independent. This proves (a).
+
+\paragraph{The good event.} Let $\mathcal G$ be the event that every component of $\mathcal U$ has fewer than $r$ edges. On $\mathcal G$ no polymer of $\Gamma_1^\ast$ is spanning, so a polymer $\gamma\in\Gamma_1^\ast$ with $p_l\notin\mathcal R(\gamma)$ has $\chi_\gamma(p_l)=1$ and $p_l\notin V_\gamma$. Let $\gamma\in\Gamma_1^\ast\cup\Gamma_2$ with $p_l\in\mathcal R(\gamma)$, and let $U$ be its component. By Lemma~\ref{lem:orient}(a) the rectangle spanned by the endpoints of $U$ contains $p_l$ and has sides at most $|U|<r$, so all endpoints of $U$ lie in $\mathcal N_l$: $U$ is local. On a local component $\Gamma_1^\ast$ consists of the polymers of $\Gamma_2$. So the polymers of $\Gamma_1^\ast$ whose rectangle contains $p_l$ are exactly those of $\Gamma_2$, and on $\mathcal G$
+\[
+s(p_l)=S\,\one\{p_l\notin V(\Gamma_2)\}\prod_{\gamma\in\Gamma_2,\,p_l\in\mathcal R(\gamma)}\chi_\gamma(p_l)=S X_l\qquad\text{for every }l.
+\]
+To bound $\Prob(\mathcal G^c)$, fix a connected set $U\subset E(Q)$ with $|U|=k$ and a split of $U$ into the edges $U_1$ covered by $\Gamma_1$ and $U_2$ covered by $\Gamma_2$ (each edge in $U_1$ only, in $U_2$ only, or in both: at most $3^k$ splits). If $U$ is a component of $\mathcal U$ with this split, the edge sets of the polymers of $\Gamma_i$ inside $U$ are the components of $U_i$. By the deletion and activity bounds and independence, the probability is at most $(3t)^{|U_1|}(3t)^{|U_2|}\le(3t)^k$. Summing over the root edge, the connected sets of Lemma~\ref{lem:orient}(d) and the splits, and using $576\,t\le\frac12$,
+\[
+\Prob(\mathcal G^c)\le|E(Q)|\sum_{k\ge r}64^{k-1}3^k(3t)^k\le|E(Q)|\sum_{k\ge r}(576\,t)^k\le2|E(Q)|\,2^{-r}.
+\]
+This proves (c).
+
+\paragraph{The noise.} If $X_l\ne1$, some $\gamma\in\Gamma_2$ has $p_l\in\mathcal R(\gamma)$, so $\Prob(X_l\ne1)<\frac1{100}$ by \eqref{eq:noise}. The law of $X_l$ is determined by the gas of polymers local in $\mathcal N_l$, by the plaquettes and stars of $Q$ that meet $\mathcal N_l$, and by the rectangle rule. For a side probe at distance at least $40r$ from the corners, the patch and every edge of $Q$ within distance $2$ of it lie at distance more than $20r$ from the other three sides, so this structure is the same for all such probes up to a translation along the side and a symmetry of the square; translations and the symmetries of $Q$ map rectangles to rectangles and preserve the rule of Lemma~\ref{lem:orient}(b). The same holds, with no side in reach, for the other probes. So the law of $X_l$ depends only on $r$, $u$, $t$ and the type of $p_l$, which proves (b).\hfill$\square$
+
+\medskip
+Section~\ref{sec:field} uses one more consequence of the representation.
+
+\begin{lemma}[Few defects]\label{lem:defects}
+Let $s=\bigl(S\prod_{\gamma\in\Gamma}\chi_\gamma\bigr)\one_{Q\setminus V(\Gamma)}$ be as in Lemma~\textup{\ref{lem:orient}(c)}. The number $B$ of sites $x$ with $s_x\ne S$ is a function of $\Gamma$, hence independent of $S$, and $\E B\le|Q|\bigl(\frac1{100}+2|E(Q)|\,2^{1-L}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+$Ss_x=\one\{x\notin V(\Gamma)\}\prod_\gamma\chi_\gamma(x)$ depends on $\Gamma$ only. If $s_x\ne S$, then $\Gamma$ contains a spanning polymer, or a non-spanning $\gamma$ with $x\in V_\gamma$ or $\chi_\gamma(x)=-1$, and then $x\in\mathcal R(\gamma)$. The event that some polymer $\gamma\in\Gamma$ has $x\in\mathcal R(\gamma)$ has probability below $\frac1{100}$ by \eqref{eq:noise}. A spanning polymer has at least $L-1$ edges, so by Lemma~\ref{lem:orient}(d) and Lemma~\ref{lem:gas}(b),(c), $\Gamma$ contains one with probability at most $|E(Q)|\sum_{k\ge L-1}64^{k-1}(3t)^k\le|E(Q)|\sum_{k\ge L-1}2^{-k}=2|E(Q)|\,2^{1-L}$.
+\end{proof}

@@ -1,0 +1,25 @@
+\section{The matching upper bound}\label{sec:membership}
+
+The upper bound holds for every boundary word and at every temperature whose Boltzmann factors can be computed.
+
+\begin{theorem}[Membership]\label{thm:membership}
+Let $T>0$ be such that $e^{-1/T}$ can be computed to $k$ bits in time polynomial in $k$; this holds for every rational $T$ and for $T_\varphi$. Then $\Centre_T$ is in $\PostBPP$, and so is the eleven-state problem at $T_\varphi$.
+\end{theorem}
+
+\begin{proof}
+We give the proof for the four-bit table and note the changes for the eleven-state table at the end. The input is an odd $L$ and a word $\omega$ of $6L^2$ letters of four bits, so its length is of order $L^2$ and $N=L^3$ is polynomial in it. List the terms of \eqref{eq:H} that occur in $H_{L,\omega}$ (the one-site terms of $\Lambda_L$ and the bond terms with an endpoint in $\Lambda_L$) as $\iota=1,\dots,n_{\rm t}$; there are $n_{\rm t}\le4N+3L^2\le7N$ of them, each a function of at most two sites of $\Lambda_L$ once $\omega$ is substituted. Let $\mathcal E_\iota$ be the term $\iota$, $\mathcal E_\iota^{\min}$ the least entry of its table, and $\varpi_\iota(\varsigma)=e^{-\beta(\mathcal E_\iota(\varsigma)-\mathcal E_\iota^{\min})}$. All entries are integers in $[-10,10]$, so every $\varpi_\iota(\varsigma)$ lies in the fixed set $\{e^{-j\beta}:0\le j\le20\}$, and $\mu_{L,\omega,T}(\varsigma)$ is proportional to $\prod_\iota\varpi_\iota(\varsigma)$.
+
+For each value $\varpi$ of this set compute a dyadic rational $\tilde\varpi\le1$ with $|\tilde\varpi-\varpi|\le\varpi/(1000n_{\rm t})$, taking $\tilde\varpi=1$ for $\varpi=1$. By the hypothesis on $T$, and since $e^{-j\beta}=(e^{-\beta})^j$ with $j\le20$, this takes time polynomial in $\log n_{\rm t}$; for rational $T$ one may sum the exponential series in exact rational arithmetic, and at $T_\varphi$, $e^{-\beta}=1/\varphi=\frac{\sqrt5-1}2$. The algorithm reads its tape as follows.
+\begin{enumerate}
+\item For every site of $\Lambda_L$, read four bits; every four-bit string is a letter, so this defines a uniform $\varsigma\in\Sigma^{\Lambda_L}$.
+\item For every term $\iota$, read $k$ further bits as an integer $j_\iota$, where $2^k$ is a common denominator of the values $\tilde\varpi$; the term \emph{accepts} if $j_\iota<2^k\tilde\varpi_\iota(\varsigma)$, which has probability $\tilde\varpi_\iota(\varsigma)$.
+\item Raise the flag if every term accepts; output $R=\one\{\sigma_A(c)=1\}$.
+\end{enumerate}
+Given the flag, $\varsigma$ has the law $\tilde\mu$ proportional to $\prod_\iota\tilde\varpi_\iota(\varsigma)$. The flag has positive probability, since every $\tilde\varpi_\iota\ge(1-\frac1{1000n_{\rm t}})e^{-20\beta}>0$. For every $\varsigma$,
+\[
+e^{-1/500}\le\Bigl(1-\frac1{1000n_{\rm t}}\Bigr)^{n_{\rm t}}\le\prod_\iota\frac{\tilde\varpi_\iota(\varsigma)}{\varpi_\iota(\varsigma)}\le\Bigl(1+\frac1{1000n_{\rm t}}\Bigr)^{n_{\rm t}}\le e^{1/1000},
+\]
+using $\ln(1-y)\ge-2y$ for $0\le y\le\frac12$. So every probability under $\tilde\mu$, a ratio of two sums of weights, is within a factor $e^{\pm3/1000}$ of the same probability under $\mu_{L,\omega,T}$. On a yes-instance $\mu_{L,\omega,T}(\sigma_A(c)=1)=\frac12(1+\langle\sigma_A(c)\rangle)\ge\frac58$, so $\Prob(R=1\mid\text{flag})\ge\frac58e^{-1/100}>0.618$; on a no-instance $\Prob(R=0\mid\text{flag})>0.618$ in the same way. Run $41$ copies on disjoint parts of the tape, raise a common flag if all $41$ flags are raised, and output the majority. Given the common flag the copies are independent, and by Hoeffding's inequality \cite{hoeffding} the majority is wrong with probability at most $e^{-2\cdot41\cdot(0.118)^2}<0.32<\frac13$. All steps take time polynomial in $N$, hence in the length of the input.
+
+For the eleven-state table at $T_\varphi$, a letter is written with four bits and the five unused strings are invalid: step~1 reads four bits per site, step~3 raises the flag only if no string is invalid, and given that, $\varsigma$ is uniform. The entries lie in $[-20,20]$, so the weights lie in $\{\varphi^{-j}:0\le j\le40\}$, and the output is $\one\{h_c=1\}$. The rest is unchanged.
+\end{proof}

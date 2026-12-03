@@ -1,0 +1,68 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,enumitem,xcolor}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Centre}{\textup{\textsc{Centre}}}
+\newcommand{\PostBPP}{\mathrm{PromisePostBPP}}
+\newcommand{\pmid}{\mathrm{mid}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Star}{\operatorname{star}}
+\newcommand{\bad}{\mathcal B}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={Equilibrium performs postselection: predicting the centre spin of a cube from its boundary can be PromisePostBPP-complete},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{\vspace{-1cm}\LARGE Equilibrium performs postselection: predicting the centre spin of a cube from its boundary can be PromisePostBPP-complete\\[0.4em]\large A nearest-neighbour model on $\Z^3$ with four Ising bits per site and integer energies of magnitude at most $10$, at every fixed rational $T\in[0.684,1.023]$}
+\author{Seth Douglas \and Nidhal Mghirbi}
+\date{\small Version 1.0.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract-text}
+\end{abstract}
+\begin{center}
+\resizebox{\textwidth}{!}{\small The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done'').}
+\end{center}
+{\small\tableofcontents}
+\bigskip
+\input{introduction}
+\input{model}
+\input{square}
+\input{programming}
+\input{hardness}
+\input{membership}
+\input{field}
+\input{discussion}
+\input{references}
+\end{document}

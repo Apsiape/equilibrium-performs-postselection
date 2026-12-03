@@ -1,0 +1,107 @@
+\section{The boundary word and the proof of hardness}\label{sec:hardness}
+
+\subsection{The word}\label{sec:word}
+
+Fix $\Pi\in\PostBPP$ and an input $w\in\{0,1\}^\ell$. Compute the circuit $\mathcal C_\ell$ of Lemma~\ref{lem:circuit}, its $n-1$ variables and $g$ gates, and the integers $C_0,J_{ik}$ of Lemma~\ref{lem:homog}. Put
+\[
+K=32(n+10),\qquad s=K\Bigl(\ell+1+2\sum_{i<k}|J_{ik}|\Bigr)\le32(n+10)(\ell+42g+5);
+\]
+$s$ will be the number of non-neutral letters. Let $r$ be the least integer $r\ge1$ such that
+\begin{equation}\label{eq:r}
+3200\,L_r^3\,2^{19s}<2^r,\qquad L_r=1000\,r\,(s+n+10)+1,
+\end{equation}
+and put $L=L_r$, which is odd, and $\pmid=\frac{L+1}2$. The \emph{slots} are the integers $\pmid+40rk\le\frac34L$, $k=0,1,2,\dots$; since $\frac34L-\pmid=\frac{L-2}4$, there are more than $6(s+n+10)$ of them. Choose, all as slots:
+\begin{itemize}
+\item distinct $x$-coordinates $\xi_0,\dots,\xi_{n-1}$ with $\xi_{i_R}=\pmid$; the logical sign $S_i$ will be the sign of the plane $A_{\xi_i}$, so the output lives on the plane through the centre;
+\item distinct $y$-coordinates $y_j$, one for each of the $K|J_{ik}|$ \emph{mediating planes} $B_{y_j}$ of every pair $i<k$, in all $K\sum|J_{ik}|\le s$ coordinates;
+\item distinct $z$-coordinates $\zeta_1,\dots,\zeta_K$.
+\end{itemize}
+The boundary word $\omega$ is neutral except for the following letters (Section~\ref{sec:programmed}), where $d_0=1$, $d_i=2w_i-1$ and $\eps_{ik}=-\operatorname{sign}J_{ik}$.
+\begin{enumerate}[label=(W\arabic*)]
+\item\label{w:pin} \emph{Pins.} For $0\le i\le\ell$ and $1\le k\le K$: a pin of sign $d_i$ at $(\xi_i,0,\zeta_k)$.
+\item\label{w:med} \emph{Contacts.} For $i<k$ and each of the $K|J_{ik}|$ mediating planes $B_{y_j}$ of the pair: a contact of sign $+1$ at $(\xi_i,y_j,0)$ and a contact of sign $\eps_{ik}$ at $(\xi_k,y_j,0)$.
+\end{enumerate}
+These are $K(\ell+1)+2K\sum|J_{ik}|=s$ letters, at distinct sites of the faces $\{y=0\}$ and $\{z=0\}$. Their positions depend only on $\mathcal C_\ell$, hence only on $\ell$, and so does $L$; the input enters only through the signs $d_1,\dots,d_\ell$ of the pins. The pins of sign $d_0=1$ fix the reference sign $S_0$, and those of sign $d_i$ write the input bit $w_i$ on the sign of the plane $A_{\xi_i}$.
+
+\paragraph{Probes.} By Section~\ref{sec:programmed}, each letter acts on one or two side points of planes, its \emph{probes}. On $A_{\xi_i}$, with coordinates $(y,z)$: the points $(1,\zeta_k)$ from \ref{w:pin} if $i\le\ell$, and $(y_j,1)$ for each mediating plane $B_{y_j}$ of a pair that contains $i$. On a mediating plane $B_{y_j}$ of the pair $i<k$, with coordinates $(x,z)$: the points $(\xi_i,1)$ and $(\xi_k,1)$. To these we add the centre $(\pmid,\pmid)$ of $A_\pmid$, where $a_c$ sits. Every probe other than the centre is touched by exactly one letter.
+
+\begin{lemma}[Layout]\label{lem:layout}
+In every plane, the probes satisfy the hypotheses of Proposition~\textup{\ref{prop:square}} with the given $r$, and $L>100r$.
+\end{lemma}
+
+\begin{proof}
+$L>1000r$. Every probe other than the centre is a side point whose coordinate along its side is a slot, hence lies in $[\pmid,\frac34L]$; so its distance from each corner is at least $\min(\pmid-1,\frac L4)\ge40r$. On one side of one plane these coordinates are distinct slots: on the side $z=1$ of $A_{\xi_i}$ they are distinct $y_j$, on the side $y=1$ of $A_{\xi_i}$ distinct $\zeta_k$, and on the side $z=1$ of a mediating plane $\xi_i\ne\xi_k$; distinct slots differ by at least $40r$. Two probes on different sides of one square, or a side probe and the centre, are at distance at least $\pmid-1=\frac{L-1}2\ge40r$, and the centre is at distance $\frac{L-1}2$ from every side.
+\end{proof}
+
+\subsection{From the material to the signs}
+
+\begin{lemma}[Tilting]\label{lem:tilt}
+Let $\Prob,\tilde\Prob$ be probability measures on a finite set with total variation distance at most $\delta$, and let $W>0$ be a function on that set. Define $\Prob_W(A)=\Prob(W\one_A)/\Prob(W)$ and $\tilde\Prob_W$ in the same way. Then $|\Prob_W(A)-\tilde\Prob_W(A)|\le2\delta\max W/\min W$ for every event $A$.
+\end{lemma}
+
+\begin{proof}
+For a function $V$ with values in $[0,\max W]$, $|\Prob(V)-\tilde\Prob(V)|=|\int_0^{\max W}(\Prob(V>\nu)-\tilde\Prob(V>\nu))\,d\nu|\le\delta\max W$. Apply this to $V=W\one_A$ and $V=W$:
+\[
+|\Prob_W(A)-\tilde\Prob_W(A)|\le\frac{|\Prob(W\one_A)-\tilde\Prob(W\one_A)|}{\Prob(W)}+\frac{\tilde\Prob(W\one_A)}{\tilde\Prob(W)}\cdot\frac{|\tilde\Prob(W)-\Prob(W)|}{\Prob(W)}\le2\delta\frac{\max W}{\min W}.\qedhere
+\]
+\end{proof}
+
+Let $X^A$ and $X^c$ be random variables with the laws of Proposition~\ref{prop:square} for $(r,u_A,t)$ at a side probe and at the centre, and $X^B$ one with the law for $(r,u_B,t)$ at a side probe, with $X^A$ and $X^B$ independent. Put $m_A=\E X^A$, $m_B=\E X^B$, $p_0=\Prob(X^AX^B=0)$ and
+\begin{equation}\label{eq:constants}
+d=p_0e^{\beta}+(1-p_0)\cosh\beta,\qquad v=\frac{m_Am_B\sinh\beta}{d},\qquad g_+=\E\,W(X^A),\qquad g_-=\E\,W(-X^A).
+\end{equation}
+
+\begin{proposition}[The comparison law]\label{prop:comparison}
+Let $T\in[0.684,1.023]$ and let $\omega$ be the word of Section~\textup{\ref{sec:word}}. For $\theta\in\{-1,1\}$, put $p_\pm=\Prob(X^c=\pm1)$ and
+\[
+q_\theta=p_+\Prob_\Psi(S_{i_R}=\theta)+p_-\Prob_\Psi(S_{i_R}=-\theta).
+\]
+Then
+\[
+\bigl|\mu_{L,\omega,T}(a_c=\theta)-q_\theta\bigr|<\frac1{200},
+\]
+where $\Prob_\Psi$ is the law on $\{-1,1\}^n$ proportional to the weight $\Psi$ of \eqref{eq:psi} with the constants \eqref{eq:constants} and the given $K$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathbf p$ be the vector of the collapsed spins at all probes, and let $\Prob$ be its law under the product of the $2L$ independent dilute squares of Lemma~\ref{lem:product}. By Corollary~\ref{cor:programmed} every contact and pin factor is a function of $\mathbf p$, so the law of $\mathbf p$ under $\mu_{L,\omega,T}$ is $\Prob_W$ with $W=\prod_{\text{contacts}}R_\eps(a_vb_v)\prod_{\text{pins}}W(\delta a_v)$. The ratio of the largest to the smallest value of one factor is $e^{2\beta}$ for a contact and $t^{-1}=e^{9\beta}$ for a pin, both at most $e^{9/0.684}<2^{19}$, so $\max W\le2^{19s}\min W$.
+
+On the band $u_A,u_B\le1$ and $t<\frac1{6000}$ (Section~\ref{sec:square}). The $2L$ squares are independent under $\Prob$. By Lemma~\ref{lem:layout} and Proposition~\ref{prop:square}, applied independently in each square that carries probes, there are independent fair signs, one per plane, and independent noises $X_p$, one per probe, such that $\mathbf p$ differs from $\tilde{\mathbf p}=(\text{sign of the plane of }p\times X_p)_p$ with probability at most $\delta:=2L\cdot2|E(Q)|\,2^{-r}\le8L^3\,2^{-r}$, since $|E(Q)|=2L(L-1)$. All $A$-squares have the same $L$, $u_A$ and $t$, so every side probe of an $A$-square has the law of $X^A$ and the centre that of $X^c$; every side probe of a $B$-square has the law of $X^B$. Let $\tilde\Prob$ be the law of $\tilde{\mathbf p}$; the total variation distance between $\Prob$ and $\tilde\Prob$ is at most $\delta$. Lemma~\ref{lem:tilt}, applied to the event $\{a_c=\theta\}$, gives
+\[
+\bigl|\mu_{L,\omega,T}(a_c=\theta)-\tilde\Prob_W(\tilde p_c=\theta)\bigr|\le2\delta\,2^{19s}\le16L^3\,2^{19s}\,2^{-r}<\frac1{200}
+\]
+by \eqref{eq:r}.
+
+It remains to compute $\tilde\Prob_W(\tilde p_c=\theta)$. Write $S_i$ for the sign of $A_{\xi_i}$ and $Y_j$ for that of $B_{y_j}$. A pin of sign $\delta$ at a probe $p$ of $A_{\xi_i}$ gives the factor $W(\delta S_iX_p)$, and a contact of sign $\eps$ at probes $p$ of $A_{\xi_i}$ and $p'$ of $B_{y_j}$ gives $R_\eps(S_iY_jX_pX_{p'})$. Each noise other than $X_c$ occurs in exactly one factor, and $X_c$ in none. Averaging over the noises replaces each pin factor by $g(\delta S_i)$, with $g(\pm1)=g_\pm$ as in \eqref{eq:constants}. For a contact, put $q=S_iY_j$; since $R_\eps(p)=e^\beta$ at $p=0$ and $R_\eps(p)=e^{\beta\eps p}$ at $p=\pm1$, and $\Prob(X_pX_{p'}=1)-\Prob(X_pX_{p'}=-1)=\E X_p\,\E X_{p'}=m_Am_B$,
+\[
+\E\,R_\eps(qX_pX_{p'})=p_0e^\beta+(1-p_0)\cosh\beta+m_Am_B\,\eps q\sinh\beta=d\,(1+v\eps S_iY_j);
+\]
+here $p_0$ is the same for every contact, because every contact pairs a side probe of an $A$-square with a side probe of a $B$-square. The centre becomes $\tilde p_c=S_{i_R}X_c$, with $X_c$ independent of everything else. Now sum over the signs of the mediating planes by Lemma~\ref{lem:mediator}: a mediating plane of the pair $i<k$ carries $d^2(1+vS_iY_j)(1+v\eps_{ik}S_kY_j)$, which sums to $2d^2(1+v^2\eps_{ik}S_iS_k)$. Together with the $K$ pins of sign $d_i$ on each plane $A_{\xi_i}$, $0\le i\le\ell$, the weight of $(S_0,\dots,S_{n-1})$ is a constant times $\Psi(S)$, and the signs of planes without probes contribute nothing. Hence
+\[
+\tilde\Prob_W(\tilde p_c=\theta)
+=p_+\Prob_\Psi(S_{i_R}=\theta)+p_-\Prob_\Psi(S_{i_R}=-\theta)=q_\theta.
+\]
+The second summand is nonnegative, so the proposition also gives
+\[
+\mu_{L,\omega,T}(a_c=\theta)>p_+\Prob_\Psi(S_{i_R}=\theta)-\frac1{200},
+\]
+which is the lower bound used below.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B} and of the hardness in Theorem~\ref{thm:A}}\label{sec:proofB}
+
+Let $T\in[0.684,1.023]$, so $\beta\in[0.977,1.462]$, and let $w$ be a yes-instance or a no-instance of $\Pi$; put $\theta=1$ for a yes-instance and $\theta=-1$ for a no-instance. By Proposition~\ref{prop:square}(b), $m_A,m_B\ge0.98$ and $\Prob(X^c=1)\ge0.99$. Since $\cosh\beta\le d\le e^\beta$, the constants \eqref{eq:constants} satisfy
+\[
+v\le\tanh\beta<1,\qquad v\ge m_Am_B\,\tfrac12\bigl(1-e^{-2\beta}\bigr)\ge0.98^2\cdot\tfrac12\bigl(1-e^{-2/1.023}\bigr)>0.41,
+\]
+so $\kappa=\artanh(v^2)>\artanh(0.168)>\frac1{16}$. For the pins, $g_+-g_-=(t^{-1}-1)(\Prob(X^A=1)-\Prob(X^A=-1))=(t^{-1}-1)m_A$ and $g_+\le t^{-1}$, so $g_-/g_+\le1-m_A(1-t)<\frac12$. By Lemma~\ref{lem:circuit} some tape is flagged, so Lemma~\ref{lem:valid} applies: the probability under $\Psi$ that $S$ is not valid is at most $2^ne^{-K/4}=2^ne^{-8n-80}<\frac1{100}$, and given validity $S_{i_R}=2R'-1$ is wrong with probability at most $\frac1{100}$. So $\Prob_\Psi(S_{i_R}=\theta)\ge0.98$. By \eqref{eq:readout} and Proposition~\ref{prop:comparison},
+\[
+\theta\,\langle\sigma_A(c)\rangle_{L,\omega,T}\ge2\mu_{L,\omega,T}(a_c=\theta)-1>2\Bigl(0.99\cdot0.98-\frac1{200}\Bigr)-1>0.93>\frac34 .
+\]
+The word does not depend on $T$, so one word serves the whole band.
+
+\paragraph{Running time and sizes.} The circuit, the coefficients and $s$ are computed in polynomial time. Put $\bar s=s+n+10$ and $r_\ast=32\bar r$ with $\bar r=s+\lceil\log_2\bar s\rceil+10$. Then $L_{r_\ast}\le2^{10}r_\ast\bar s$ and $3200<2^{12}$, so the left side of \eqref{eq:r} at $r=r_\ast$ is below $2^{42+3\log_2r_\ast+3\log_2\bar s+19s}$, and $42+3(5+\log_2\bar r)+3\log_2\bar s+19s\le57+25\bar r<32\bar r=r_\ast$, because $\log_2\bar r\le\bar r$, $\log_2\bar s\le\bar r$, $s\le\bar r$ and $\bar r\ge10$. So the search for $r$ ends at some $r\le r_\ast$, after at most $r_\ast$ integer comparisons of polynomial bit length. Hence $r=O(s+\log n)$, $L=O\bigl((s+n)^2\bigr)$ and $N=L^3=O\bigl((s+n)^6\bigr)$. With $G=n+g$ the size of $\mathcal C_\ell$, $s=O(G^2)$, so $L=O(G^4)$. Writing the $6L^2$ letters of $\omega$ takes polynomial time. This proves Theorem~\ref{thm:B}.
+
+Since $\frac34>\frac14$, the map $w\mapsto(L,\omega)$ reduces $\Pi$ to $\Centre_T$ for every $T\in[0.684,1.023]$, so $\Centre_T$ is $\PostBPP$-hard; by Lemma~\ref{lem:np} it is NP-hard. Together with Theorem~\ref{thm:membership} below this proves Theorem~\ref{thm:A}.
+
+\paragraph{The eleven-state table.} At $T_\varphi$ the same word, with the eleven-state neutral letter, contacts and pins (Section~\ref{sec:eleven}), gives the same conclusions. The only changes are: $u_A=u_B=1$ and $t=\varphi^{-19}<\frac1{9000}$ in Proposition~\ref{prop:square}; the contact row $R_\eps(p)=1+(\varphi-1)\eps p$ is linear in $p$, so its average is $1+(\varphi-1)m_Am_B\eps S_iY_j$, that is $d=1$ and $v=(\varphi-1)m_Am_B\in[0.59,1)$; and the ratio of one factor is $\varphi^3$ for a contact and $\varphi^{19}<2^{19}$ for a pin. With the readout inequality $\theta h_c\ge2\cdot\one\{a_c=\theta\}-1$ of Section~\ref{sec:eleven}, the proof above gives $\theta\langle h_c\rangle>\frac34$, which is the hardness half of Theorem~\ref{thm:D}.

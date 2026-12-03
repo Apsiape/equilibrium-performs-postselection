@@ -1,0 +1,53 @@
+\section{What the hardness rests on}\label{sec:field}
+
+\subsection{An arbitrarily weak field}
+
+The hardness uses that each plane has two phases of exactly equal weight, so that its sign is free to carry a bit. A field on the occupied measured spins breaks this tie in every plane at once. We begin with one dilute square in a field. For a finite box $\Lambda\subset\Z^2$, a boundary condition $\xi\in\{-1,0,1\}^{\partial\Lambda}$ on the sites outside $\Lambda$ with a neighbour in $\Lambda$, $0<u$, $0<t<1$ and $h\in\R$, let $\langle\cdot\rangle^{\xi,h}_\Lambda$ be the measure on $\{-1,0,1\}^\Lambda$ proportional to
+\[
+u^{|V(s)|}\,t^{|\bad_\Lambda(s\xi)|}\,e^{\beta h\sum_{x\in\Lambda}s_x},
+\]
+where $\bad_\Lambda(s\xi)$ is the set of bad edges of the configuration $s\xi$, equal to $s$ on $\Lambda$ and to $\xi$ on $\partial\Lambda$, among the edges with an endpoint in $\Lambda$. We write $-$ for the boundary condition $\xi\equiv-1$, and $\Lambda_n$ for the box of side $n$ centred at the origin, $n$ odd.
+
+\begin{lemma}[Monotonicity]\label{lem:fkg}
+If $\xi\le\xi'$ pointwise and $h\le h'$, then $\langle f\rangle_\Lambda^{\xi,h}\le\langle f\rangle_\Lambda^{\xi',h'}$ for every nondecreasing $f$ on $\{-1,0,1\}^\Lambda$, and nondecreasing functions are positively correlated under $\langle\cdot\rangle_\Lambda^{\xi,h}$.
+\end{lemma}
+
+\begin{proof}
+Order $\{-1,0,1\}$ by $-1<0<1$ and $\{-1,0,1\}^\Lambda$ pointwise, a distributive lattice. The pair weight $\phi(s,s')=1$ if $s=s'\ne0$ and $\phi(s,s')=t$ otherwise satisfies $\phi(s,s')\phi(r,r')\ge\phi(s,r')\phi(r,s')$ whenever $s\ge r$ and $s'\ge r'$; the nine cases show this, using only $t\le1$, and amounts to $\phi(\alpha\vee\alpha')\phi(\alpha\wedge\alpha')\ge\phi(\alpha)\phi(\alpha')$ for $\alpha,\alpha'\in\{-1,0,1\}^2$. For the one-site factors $u^{\one\{s=0\}}e^{\beta hs}$, the pair $\{s\vee r,s\wedge r\}$ equals $\{s,r\}$ and $e^{\beta h'(s\vee r)}e^{\beta h(s\wedge r)}\ge e^{\beta h's}e^{\beta hr}$, and a boundary edge gives the factor $\phi(s_x,\xi_y)$, to which the inequality for $\phi$ applies with $\xi\le\xi'$. The weights are products of these factors, so $\mu'=\langle\cdot\rangle^{\xi',h'}_\Lambda$ and $\mu=\langle\cdot\rangle^{\xi,h}_\Lambda$ satisfy $\mu'(s\vee s')\mu(s\wedge s')\ge\mu'(s)\mu(s')$ for all $s,s'$. The comparison is then Holley's inequality \cite[Theorem~(6), pp.~228--229, and Corollary~(11), p.~230]{holley}, and the positive correlation, the case $\xi=\xi'$, $h=h'$, is the FKG inequality \cite[Proposition~1, p.~91]{fkg}.
+\end{proof}
+
+By the Markov property, the measure in $\Lambda'\supset\Lambda$ with boundary condition $-$, conditioned on its configuration outside $\Lambda$, is the measure in $\Lambda$ with a boundary condition $\ge-$; so by Lemma~\ref{lem:fkg}, $\langle s_x\rangle^{-,h}_\Lambda\le\langle s_x\rangle^{-,h}_{\Lambda'}$. In particular $\langle s_0\rangle^{-,h}_{\Lambda_n}$ is nondecreasing in $n$ and in $h$; let $m^-(h)$ be its limit. Comparing a box $\Lambda$ with the box centred at $x\in\Lambda$ of side $2\operatorname{diam}\Lambda+1$ gives
+\begin{equation}\label{eq:mminus}
+\langle s_x\rangle^{-,h}_\Lambda\le m^-(h)\qquad\text{for every box }\Lambda\text{ and }x\in\Lambda.
+\end{equation}
+
+\begin{lemma}[A weak field selects the plus phase]\label{lem:mminus}
+If $u\le1$, $t\le\frac1{6000}$ and $h>0$, then $m^-(h)\ge\frac45$.
+\end{lemma}
+
+\begin{proof}
+Let $Z^{\xi}_n(h)$ be the normalizing sum of $\langle\cdot\rangle^{\xi,h}_{\Lambda_n}$ and $F^\xi_n(h)=\ln Z^\xi_n(h)$; then $\frac d{dh}F^\xi_n(h)=\beta\sum_{x\in\Lambda_n}\langle s_x\rangle^{\xi,h}_{\Lambda_n}$. The boundary condition $\xi\equiv0$ makes every one of the $4n$ boundary edges bad, so $\langle\cdot\rangle^{0,h}_{\Lambda_n}$ is the free square, $\mu^{u,t}_{\Lambda_n}$ tilted by the field. Each boundary edge contributes a factor in $[t,1]$, so $0\le F^-_n-F^0_n\le4n\ln(1/t)$ at every $h$. By \eqref{eq:mminus} and the monotonicity in $h$,
+\[
+F^-_n(h)-F^-_n(0)=\beta\int_0^h\sum_{x\in\Lambda_n}\langle s_x\rangle^{-,h'}_{\Lambda_n}\,dh'\le\beta n^2h\,m^-(h).
+\]
+On the other hand $F^0_n(h)-F^0_n(0)=\ln\E\bigl[e^{\beta h\sum_xs_x}\bigr]$ with $s$ distributed as the free square $\mu^{u,t}_{\Lambda_n}$. Represent $s$ as in Lemma~\ref{lem:orient}(c) and let $B$ be the number of sites with $s_x\ne S$. By Lemma~\ref{lem:defects} and Markov's inequality, $\Prob(B\ge\frac{n^2}{10})\le\frac1{10}+\epsilon_n$ with $\epsilon_n=40n(n-1)\,2^{1-n}\to0$, and $B$ is independent of $S$. On the event $\{S=1,\,B<\frac{n^2}{10}\}$, $\sum_xs_x\ge n^2-2B>\frac45n^2$. Hence
+\[
+F^0_n(h)-F^0_n(0)\ge\ln\Bigl(\tfrac12\bigl(\tfrac9{10}-\epsilon_n\bigr)\Bigr)+\tfrac45\beta hn^2 .
+\]
+Combining the three displays,
+\begin{align*}
+\beta n^2h\,m^-(h)&\ge F^-_n(h)-F^-_n(0)\ge F^0_n(h)-F^0_n(0)-4n\ln(1/t)\\
+&\ge\tfrac45\beta hn^2+\ln\Bigl(\tfrac12\bigl(\tfrac9{10}-\epsilon_n\bigr)\Bigr)-4n\ln(1/t).
+\end{align*}
+Divide by $\beta hn^2$ and let $n\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:C}}]
+Fix $T$ in the band, $h>0$, an odd $L\ge3$ and any $\omega\in\Sigma^{\partial\Lambda_L}$, and add $-h\,a_x$ to the one-site energy of every site. The term $-ha_x$ depends only on collapsed spins, so the proof of Lemma~\ref{lem:product} applies unchanged: the law of the collapsed spins is \eqref{eq:product} times $\prod_{x\in\Lambda_L}e^{\beta ha_x}$, and Lemma~\ref{lem:product}(b) still holds. The sites of $Q^\circ=\{\pmid\}\times[2,L-1]^2$ lie off the outermost layer, so $\Phi_\omega$ does not involve their spins, and their $a$-spins interact only with their neighbours in the plane $A_\pmid$ and with the field. Given all other collapsed spins, the $a$-spins on $Q^\circ$ therefore have the law $\langle\cdot\rangle^{\xi,h}_{Q^\circ}$ with $u=u_A$, the given $t$, and $\xi$ the $a$-spins of $A_\pmid$ on the rim around $Q^\circ$. By Lemma~\ref{lem:fkg} the conditional mean of $a_c$ is at least $\langle s_0\rangle^{-,h}_{\Lambda_{L-2}}$, and so is $\langle a_c\rangle$, whatever $\omega$. By Lemma~\ref{lem:product}(b), $\E[\sigma_A(c)\mid\text{collapsed spins}]\ge a_c$, so $\langle\sigma_A(c)\rangle\ge\langle a_c\rangle$. On the band $u_A\le1$ and $t<\frac1{6000}$, so by Lemma~\ref{lem:mminus} the nondecreasing sequence $\langle s_0\rangle^{-,h}_{\Lambda_n}$ has a limit at least $\frac45$, and there is $L_0$ with $\langle s_0\rangle^{-,h}_{\Lambda_{L-2}}>\frac34$ for all odd $L\ge L_0$. For the modified model, therefore, every instance with $L\ge L_0$ is a yes-instance; answering ``yes'' for $L\ge L_0$ and using a finite table for the finitely many words with $L<L_0$ decides the promise problem in polynomial time.
+\end{proof}
+
+For the eleven-state table at $T_\varphi$ the same proof applies with $u=1$, $t=\varphi^{-19}$ and $h_c\ge a_c$; this completes Theorem~\ref{thm:D}. Since adding $-h\,a$ changes the one-site energy of every letter by at most $h$, every neighbourhood of either table contains tables whose centre-sign problem at the same temperature is in P; unless P${}={}$NP, the hardness of Theorem~\ref{thm:A} holds on no open set of tables around this one. The tie that the field breaks is the up-down symmetry of each free square, which the boundary words of Section~\ref{sec:hardness} leave intact in the bulk of every plane.
+
+\subsection{No transverse-field decoration}\label{sec:quantum}
+
+One might hope to obtain a quantum model with the same centre magnetization by adding a transverse field on hidden bits, whose values the measured spin does not see. This fails for the tables of this paper, because the hidden bits of a doubly vacant site carry the colour. With a term $-X$ on the sign $\sigma_B$ of a doubly vacant site, the sum over $\sigma_B$ in Lemma~\ref{lem:trace} becomes, for each value of $\sigma_A$, the trace of $e^{-\beta M}$ for the $2\times2$ matrix $M=\operatorname{diag}(C(\sigma_A,-1;p),C(\sigma_A,1;p))-X$. Summed over $\sigma_A$ this gives $4\cosh^2\beta$ at $p=0$ and $4\cosh(\sqrt2\beta)$ at $p=\pm1$, which differ for every $\beta>0$ (compare the Taylor coefficients). The colours then no longer cancel, the planes no longer decouple, and the proof of Section~\ref{sec:hardness} does not apply. We claim nothing about quantum versions of the theorem.
