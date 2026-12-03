@@ -2,7 +2,7 @@
 
 ## A nearest-neighbour model on Z^3 with four Ising bits per site and integer energies of magnitude at most 10, at every fixed rational T in [0.684,1.023]
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24803323) (all versions); version 1.0.0: [10.5281/zenodo.24803324](https://doi.org/10.5281/zenodo.24803324).
 
 ## Abstract
 
@@ -45,6 +45,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Equilibrium performs postselection: predicting the centre spin of a cube from its boundary can be PromisePostBPP-complete: a nearest-neighbour model on Z^3 with four Ising bits per site and integer energies of magnitude at most 10, at every fixed rational T in [0.684,1.023]*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Equilibrium performs postselection: predicting the centre spin of a cube from its boundary can be PromisePostBPP-complete: a nearest-neighbour model on Z^3 with four Ising bits per site and integer energies of magnitude at most 10, at every fixed rational T in [0.684,1.023]*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24803324. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the build script under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

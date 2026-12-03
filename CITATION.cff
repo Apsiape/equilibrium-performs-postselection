@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "Equilibrium performs postselection: predicting the centre spin of a cube from its boundary can be PromisePostBPP-complete: a nearest-neighbour model on Z^3 with four Ising bits per site and integer energies of magnitude at most 10, at every fixed rational T in [0.684,1.023]"
 version: 1.0.0
+doi: "10.5281/zenodo.24803323"
 date-released: '2026-12-03'
 license: CC-BY-4.0
 authors:
